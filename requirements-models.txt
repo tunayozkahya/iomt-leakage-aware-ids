@@ -1,0 +1,12 @@
+# 15–28 Aralık model deneyleri için aday sürümler; ortamda ayrıca doğrulanacak.
+# 27 Kasım veri denetimini çalıştırmak için yüklenmeleri GEREKMEZ.
+-r requirements.txt
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==2.1.4
+lightgbm==4.6.0
+catboost==1.2.8
+matplotlib==3.10.1
+psutil==7.0.0
+joblib==1.4.2

@@ -1,0 +1,4 @@
+# 27 Kasım'daki veri denetimi Python 3.11 standart kütüphanesiyle çalışır.
+# Bu dosya yalnız testler ve gelecekteki YAML ayar okuyucusu içindir.
+pytest==8.3.5
+PyYAML==6.0.2

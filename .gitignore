@@ -1,0 +1,47 @@
+# Gerçek veriler / büyük ve hassas çıktılar
+/data/**
+!/data/.gitkeep
+/results/**
+!/results/.gitkeep
+*.pcap
+*.pcapng
+*.parquet
+*.pickle
+*.pkl
+*.joblib
+*.sqlite
+*.sqlite-journal
+*.db
+*.zip
+*.7z
+*.tar.gz
+# CSV dosyaları varsayılan olarak dışarıda, yalnız sentetik demolar izlenir.
+*.csv
+!examples/demo_train/mini.csv
+!examples/demo_test/mini.csv
+# Python / editör
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+# Kimlik, parola, anahtar
+.env
+*.pem
+*.key
+*.token
+.vscode/
+.idea/
+
+# Ek hassas belge ve model çıktıları
+.env.*
+*.pdf
+*.docx
+*.onnx
+*.h5
+*.pt
+*.pth
+*.cbm
+*.ubj
+*.bin
+*.safetensors

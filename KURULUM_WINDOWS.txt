@@ -1,0 +1,23 @@
+BIL718 - 27 KASIM YAZILIM PAKETI / WINDOWS 11
+=============================================
+
+1) ZIP'i acin ve iomt-leakage-aware-ids klasorunde PowerShell acin.
+2) Python 3.11 surumunu kontrol edin:
+   py -3.11 --version
+3) Sanal ortam kurun:
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+4) Otomatik testleri calistirin:
+   .\.venv\Scripts\python.exe -m pytest -q
+   Beklenen: 11 passed (verilen paketin testi).
+5) SUNI/ORNEK veri denetimini calistirin:
+   .\.venv\Scripts\python.exe scripts\01_veri_denetimi.py --train-dir examples\demo_train --test-dir examples\demo_test --label-column label --normal-label Benign --group-columns session_id --output-dir results\demo
+   results\demo\veri_karti.md olusur. Bu GERCEK deney sonucu degildir.
+6) GERCEK veri resmi kaynaklardan indirildikten sonra CSV basliklarini gorun:
+   .\.venv\Scripts\python.exe scripts\00_csv_basliklari.py --data-dir data\ciciomt\train
+7) Gercek etiket/grup sutun adlarini kullanarak veri denetimini yeniden calistirin.
+   Sutun adini 'label' diye VARSAYMAYIN. README.md ayrintili ornek icerir.
+8) GitHub'da depo PRIVATE olusturun. README'deki git komutlarini kullanin.
+   Hoca collaborator olarak eklenmeli. Gercek veri GitHub'a konmamalidir.
+
+NOT: Python modeli egitimi bu ilk teslim kapsaminda degildir.
