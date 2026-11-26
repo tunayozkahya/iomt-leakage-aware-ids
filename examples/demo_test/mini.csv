@@ -1,0 +1,4 @@
+label,bytes,session_id,flow_id
+Benign,100,sA,f-01
+Attack,400,sD,f-05
+Attack,500,sB,f-06

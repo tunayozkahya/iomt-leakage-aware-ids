@@ -1,0 +1,2 @@
+# GitHub deposu henüz oluşturulmadı. Buraya doğrulanmış private depo URL'si yazılacak.
+# Öğretim elemanının GitHub kullanıcı adı doğrulandığında collaborator olarak eklenecek.

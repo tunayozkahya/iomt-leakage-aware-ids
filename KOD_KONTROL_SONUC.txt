@@ -1,0 +1,23 @@
+BIL718 - 27 KASIM 2026 / KOD TESLIMI KONTROL OZETI
+=================================================
+
+Bu dosya 27 Kasim 2026 tarihinde yenilenen YEREL pakete aittir.
+
+Test komutu: python -m pytest -q
+Test sonucu: 20 passed
+Python kod derlemesi: python -m compileall -q src scripts tests -> basarili
+
+Sentetik ornek veri betigi test edildi:
+  train: 4 satir, test: 3 satir
+  ortak benzersiz ozellik satiri: 1
+  iki bolmede ortak oturum grubu: 2
+Bu rakamlar GERCEK CICIoMT2024 veya WUSTL-EHMS sonucu DEGILDIR.
+
+Henuz gerceklestirilmedi:
+  - gercek IoMT veri setlerini indirme
+  - gercek veri karti / bolme carpismasi olcumu
+  - 5 ML modelini egitme ve kilitli test
+  - GitHub'da private repo acma, hocayi ekleme
+  - protokol-v1 dondurma etiketi
+
+KURULUM_WINDOWS.txt ve README.md dosyalarini okuyun.
