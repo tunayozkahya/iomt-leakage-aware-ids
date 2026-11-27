@@ -45,3 +45,16 @@ __pycache__/
 *.ubj
 *.bin
 *.safetensors
+
+# Oturum bilgileri, yerel tarayıcı profilleri ve yedekler
+*cookies*
+*cookie*.txt
+*cookie*.json
+*storage_state*.json
+*storage-state*.json
+*.har
+.auth/
+.playwright/
+backups/
+*.bak
+*.csv.part

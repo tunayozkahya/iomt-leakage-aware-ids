@@ -1,18 +1,18 @@
 # IoMT Leakage-Aware IDS | BİL718 Tıp Bilişimi
 
-Sağlık ağlarında saldırı tespitinin, **veri sızıntısı denetimi**, **düşük yanlış alarm** ve **kaynak tüketimi** açısından kontrollü değerlendirilmesi. Bu depo, araştırma protokolünün ve deneylerin yeniden üretilebilir olması için hazırlanmıştır. **Henüz eğitilmiş model, gerçek veri analizi veya araştırma sonucu içermez.**
+Sağlık ağlarında saldırı tespitinin, **veri sızıntısı denetimi**, **düşük yanlış alarm** ve **kaynak tüketimi** açısından kontrollü değerlendirilmesi. Bu depo, araştırma protokolünün ve deneylerin yeniden üretilebilir olması için hazırlanmıştır. **Gerçek veri hazırlama raporlarının kapsamı belirtilmiş özetlerini içerir; model eğitimi veya model başarım sonucu içermez.**
 
 ## Değişmeyen araştırma kapsamı
 
 | Boyut | Karar |
 |---|---|
-| Birincil veri | CICIoMT2024; Wi-Fi/MQTT özellik CSV'leri; sağlayıcının train/test ayrımı önce incelenecek |
+| Birincil veri | CICIoMT2024; Wi-Fi/MQTT özellik CSV'leri; sağlayıcının train/test ayrımında ilk kayıt denetimi raporlandı |
 | İkincil veri | WUSTL-EHMS-2020; **ayrı** analiz, CICIoMT ile birleştirme/dış doğrulama yok |
 | Modeller | Logistic Regression (LR), Random Forest (RF), XGBoost, LightGBM, CatBoost |
 | AS1 | Kimlik/oturum/etiket vekili sızıntısı denetlendiğinde başarı ve sıralama değişiyor mu? |
 | AS2 | %1 ve %5 FPR hedeflerinde saldırı duyarlılığı ve model sıralaması nasıl değişiyor? |
 | AS3 | Benzer başarıda CPU gecikmesi, RAM, eğitim süresi ve model boyutu açısından tercih değişiyor mu? |
-| Test ilkesi | Eşik/hyperparametre yalnız eğitim ve doğrulama içinden seçilir; bağımsız test kullanılmaz |
+| Test ilkesi | Eşik/hyperparametre yalnız eğitim ve doğrulama içinden seçilir; bağımsız test ayar seçiminde kullanılmaz |
 
 **Derin öğrenme, federatif öğrenme veya yeni bir saldırı tespit modeli geliştirme ana deneyin parçası değildir.** Bu konular yalnız literatür bağlamında ele alınır.
 
@@ -27,6 +27,8 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
+
+`py -3.11` kurulum bulamazsa önce `python --version` ile 3.11 sürümünü doğrulayın ve `python -m venv .venv` kullanın. Mevcut ortam Python 3.11.5 ile doğrulanmıştır; var olan `.venv` ortamını yeniden oluşturmak gerekmez. Test paketi 20 test içerir.
 
 Linux/macOS:
 
@@ -52,13 +54,17 @@ python3.11 -m venv .venv
 
 Verileri sırasıyla `data/ciciomt/train/`, `data/ciciomt/test/` ve `data/wustl/` içine koyun. `data/` ve `results/` **Git'e dahil edilmez**. Resmî sitelerdeki erişim koşullarına ve veri lisansına uyun.
 
+27 Kasım gerçek veri özeti [veri kartında](docs/veri_karti.md), yöntem ve sınırlar [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Ham veriler ayrı yerel veri hazırlama alanındadır; bu depoya kopyalanmaz. Aşağıdaki yollar yalnız yerel kullanım örnekleridir.
+
 İlk adım **gerçek CSV sütunlarını görmek**:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\00_csv_basliklari.py --data-dir data\ciciomt\train
 ```
 
-Ardından **gerçek** etiket sütunu ve normal sınıf adını kullanarak çalıştırın (aşağıdakiler sadece şablon):
+**Mevcut CICIoMT2024 72 CSV dosyasında etiket sütunu yoktur; aşağıdaki komut bu dosyalara doğrudan uygulanamaz.** Dosya adı–etiket manifesti için ayrı uyarlama gerekir; orijinal CSV değiştirilmez.
+
+Etiket sütunu bulunan veriler için **gerçek** etiket sütunu ve normal sınıf adını kullanarak çalıştırın (aşağıdakiler sadece şablon):
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\01_veri_denetimi.py --train-dir data\ciciomt\train --test-dir data\ciciomt\test --label-column GERCEK_ETIKET_SUTUNU --normal-label GERCEK_NORMAL_ETIKET --output-dir results\ciciomt_audit
@@ -86,10 +92,10 @@ iomt-leakage-aware-ids/
 ├── requirements.txt             # sabit test bağımlılıkları
 ├── requirements-models.txt      # sonraki aşama, 5 ML modeli için aday sürümler
 ├── .gitignore                   # veri ve büyük çıktılar Git dışı
-├── github.txt                   # gerçek private GitHub bağlantısı daha sonra
+├── github.txt                   # doğrulanmış private GitHub bağlantısı
 ├── configs/deney.yaml           # taslak: modeller/eşikler/tohumlar
 ├── docs/protokol.md             # AS1–AS3, ölçümler, istatistik ve dondurma kapısı
-├── docs/veri_karti.md           # gerçek veri için şablon
+├── docs/veri_karti.md           # kapsamı belirtilmiş gerçek veri özeti
 ├── docs/27_kasim_teslim_kontrol.md
 ├── data/                         # indirilmiş veri; Git'e girmez
 ├── results/                      # rapor/ham analiz; Git'e girmez
@@ -102,25 +108,11 @@ iomt-leakage-aware-ids/
 └── .github/workflows/ci.yml     # GitHub'da sürekli test
 ```
 
-## GitHub'da özel depo oluşturma
+## GitHub teslim durumu
 
-1. GitHub hesabında **New repository** aç, depo adını `iomt-leakage-aware-ids` koy, görünürlüğünü **Private** seç. İlk oluşturma sırasında README/.gitignore ekleme; bu dosyalar zaten hazır.
-2. Terminalde proje dizinine gir. Hesabının gerçek kullanıcı adıyla şu komutları çalıştır:
+Depo: [tunayozkahya/iomt-leakage-aware-ids](https://github.com/tunayozkahya/iomt-leakage-aware-ids), **PRIVATE**. Bağlantı `github.txt` içindedir. Mevcut depoda yeniden `git init` veya depo oluşturma işlemi yapılmaz. Sonraki değişikliklerde dosyalar tek tek incelenip açık dosya listesiyle eklenir.
 
-```bash
-git init -b main
-git add .
-git status
-git commit -m "27 Kasim: ilk veri denetimi ve protokol taslagi"
-git remote add origin https://github.com/KULLANICI_ADI/iomt-leakage-aware-ids.git
-git push -u origin main
-```
-
-3. GitHub **Settings > Collaborators** menüsünden hocanın doğru GitHub hesabını doğrulayıp davet et. Erişim verilene kadar dışarıya açık depo oluşturma.
-4. Gerçek `https://github.com/...` bağlantısını `github.txt` içine yaz; ayrı bir commit ile yükle.
-5. Veri kartı/protokol kesinleştikten ve **ilk bağımsız testten önce** `docs/protokol.md` ile `configs/deney.yaml` dosyalarını commit edip `git tag protokol-v1` ve `git push origin protokol-v1` uygula. **Bu etiket şimdi oluşturulmayacak**: henüz gerçek veri denetimi yapılmadı.
-
-GitHub hesabına erişim, özel depo açma ve hocayı davet etme işlemleri bu ZIP'in kendisiyle yapılmış olmaz; kullanıcının hesap erişimi gerekir.
+27 Kasım kontrolde bekleyen collaborator daveti yoktur ve erişim listesinde yalnız depo sahibi vardır. Danışmanın kullanıcı adı ve açık davet onayı beklenir. `protokol-v1` etiketi oluşturulmamıştır; gerçek veri denetiminin kalan sınırları ve deney kararları kesinleşmeden oluşturulmayacaktır.
 
 ## Sonraki aşama
 
@@ -132,7 +124,7 @@ GitHub hesabına erişim, özel depo açma ve hocayı davet etme işlemleri bu Z
 
 - `src/split_guards.py`: eğitim, doğrulama ve test için eş satır/grup çakışması kontrolü ve ana koşulun şüpheli sütunlar konusunda koruması. **Bölme yapmaz veya model eğitmez.**
 - `tests/test_split_guards.py`: üç bölme kontrolü ve şüpheli sütunlar için testler.
-- `scripts/02_wustl_resmi_indir.py`: WUSTL-EHMS-2020 CSV'yi **yalnız resmî üniversite alan adından** `data/wustl/` içine indirir; mevcut dosyayı ezmez, SHA-256 ve dosya boyutunu kaydeder. Bunu *internet erişimi olan kendi bilgisayarında* çalıştır:
+- `scripts/02_wustl_resmi_indir.py`: WUSTL-EHMS-2020 CSV'yi sabit resmî üniversite kaynak URL'sinden `data/wustl/` içine indirir; mevcut dosyayı ezmez, SHA-256 ve dosya boyutunu kaydeder. Bunu *internet erişimi olan kendi bilgisayarında* çalıştır:
 
   ```powershell
   .\.venv\Scripts\python.exe scripts\02_wustl_resmi_indir.py
@@ -149,4 +141,4 @@ GitHub hesabına erişim, özel depo açma ve hocayı davet etme işlemleri bu Z
 
 **CICIoMT2024:** `https://www.unb.ca/cic/datasets/iomt-dataset-2024.html` resmi indirme formundan edinilmelidir. WiFi_and_MQTT/attacks/csv altındaki train/test dosyaları korunmalıdır. Resmî dosyalar sınıfa göre ayrılmış fakat CSV'de etiket sütunu yoksa, mevcut `01_veri_denetimi.py` betiğine sahte `label` sütunu ekleyerek orijinal dosyaları değiştirme; önce dosya isimleri ile etiketleri doğrula ve etiketlemeyi proje içinde ayrı bir dönüştürme/manifest katmanı olarak tasarla. Bu yetenek henüz mevcut betiğe uygulanmadı.
 
-**Gerçek veri raporu ve GitHub durumları:** Bu dağıtılan ZIP'de gerçek WUSTL/CICIoMT verisi, gerçek veri kartı, doğrulanmış GitHub depo adresi, danışmana erişim kanıtı veya protokol-v1 etiketi yoktur. `data/` ve `results/` hâlâ Git'ten dışlanır. `docs/27_kasim_son_durum.md` güncel eksiklerin listesidir.
+**Gerçek veri raporu ve GitHub durumları:** Private depo ve gerçek veri rapor özetleri mevcuttur. Ham veriler, PDF'ler, çerezler ve yerel sonuçlar Git dışında tutulur. [Güncel kapanış durumu](docs/27_kasim_son_durum.md), önceki ZIP hazırlık raporlarının tarihsel durum ifadelerinin yerini alır.
