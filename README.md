@@ -1,26 +1,53 @@
-# IoMT Leakage-Aware IDS | BİL718 Tıp Bilişimi
+# Sağlık Ağlarında Saldırı Tespiti: Sızıntıya Duyarlı Değerlendirme
 
-Sağlık ağlarında saldırı tespitinin, **veri sızıntısı denetimi**, **düşük yanlış alarm** ve **kaynak tüketimi** açısından kontrollü değerlendirilmesi. Bu depo, araştırma protokolünün ve deneylerin yeniden üretilebilir olması için hazırlanmıştır. **Gerçek veri hazırlama raporlarının kapsamı belirtilmiş özetlerini içerir; model eğitimi veya model başarım sonucu içermez.**
+BİL718 Tıp Bilişimi araştırma projesi. Bu depo, sağlık ağlarında (IoMT) saldırı tespitinde **veri sızıntısı**, **düşük yanlış pozitif oranı (FPR)** ve **kaynak maliyeti** arasındaki ilişkileri karşılaştırmak için geliştirilen araştırma protokolünü, veri denetim kodlarını ve yeniden üretilebilirlik kayıtlarını içerir.
 
-## Değişmeyen araştırma kapsamı
+**Çalışmanın durumu:** Resmî kaynaklardan edinilen verilerin dosya bütünlüğü ve ön denetim bulguları belgelenmiştir. Henüz model eğitimi, kilitli test değerlendirmesi veya nihai deneysel performans sonucu yayımlanmamıştır.
 
-| Boyut | Karar |
+## Araştırma kapsamı
+
+| Boyut | Tasarım |
 |---|---|
-| Birincil veri | CICIoMT2024; Wi-Fi/MQTT özellik CSV'leri; sağlayıcının train/test ayrımında ilk kayıt denetimi raporlandı |
-| İkincil veri | WUSTL-EHMS-2020; **ayrı** analiz, CICIoMT ile birleştirme/dış doğrulama yok |
-| Modeller | Logistic Regression (LR), Random Forest (RF), XGBoost, LightGBM, CatBoost |
-| AS1 | Kimlik/oturum/etiket vekili sızıntısı denetlendiğinde başarı ve sıralama değişiyor mu? |
+| Birincil veri seti | CICIoMT2024, Wi-Fi/MQTT özellik CSV dosyaları; sağlayıcının train/test ayrımı korunur ve denetlenir |
+| İkincil veri seti | WUSTL-EHMS-2020; ayrı analiz, veri setleri birleştirilmez |
+| Modeller | Lojistik regresyon (LR), Random Forest (RF), XGBoost, LightGBM, CatBoost |
+| AS1 | Sızıntı riski taşıyan özellikler denetlendiğinde model başarısı ve sıralaması değişiyor mu? |
 | AS2 | %1 ve %5 FPR hedeflerinde saldırı duyarlılığı ve model sıralaması nasıl değişiyor? |
-| AS3 | Benzer başarıda CPU gecikmesi, RAM, eğitim süresi ve model boyutu açısından tercih değişiyor mu? |
-| Test ilkesi | Eşik/hyperparametre yalnız eğitim ve doğrulama içinden seçilir; bağımsız test ayar seçiminde kullanılmaz |
+| AS3 | Benzer tespit başarısı sağlayan modeller arasında kaynak maliyeti daha düşük olan seçilebilir mi? |
+| Değerlendirme | Eşikler ve hiperparametreler yalnız eğitim/doğrulamada seçilir; kilitli test ayar için kullanılmaz |
 
-**Derin öğrenme, federatif öğrenme veya yeni bir saldırı tespit modeli geliştirme ana deneyin parçası değildir.** Bu konular yalnız literatür bağlamında ele alınır.
+Derin öğrenme, federatif öğrenme ve yeni bir sınıflandırıcı tasarımı ana deney kapsamına alınmaz. Araştırma sorularının ölçütleri, aday pratik önem marjları ve test öncesi kararlar için [deney protokolüne](docs/protokol.md) bakın.
 
-## 27 Kasım aşamasında çalışan komutlar
+## Veri kaynakları ve depolama
 
-**Gereksinim:** Windows 11 veya Linux/macOS, Python 3.11. `scripts/01_veri_denetimi.py` yalnız Python standart kütüphanesine ihtiyaç duyar. Test için `pytest` gerekir.
+**CICIoMT2024** resmî bilgi: <https://www.unb.ca/cic/datasets/iomt-dataset-2024.html>; kayıt/indirme: <https://cicresearch.ca/IOTDataset/CICIoMT2024/>. Yalnız `WiFI_and_MQTT/attacks/CSV/train` (51 dosya) ve `test` (21 dosya) kapsam dahilindedir. Profiling, Bluetooth ve ham PCAP dosyaları bu analiz kapsamına alınmaz.
 
-PowerShell:
+**WUSTL-EHMS-2020** resmî kaynak: <https://www.cs.wustl.edu/~jain/ehms/index.html>; veri dosyası `wustl-ehms-2020_with_attacks_categories.csv`.
+
+Dosyaları şu yapıyla yerel olarak yerleştirin:
+
+```text
+data/
+├── ciciomt/
+│   ├── train/       # 51 özgün eğitim CSV dosyası
+│   └── test/        # 21 özgün test CSV dosyası
+└── wustl/           # özgün WUSTL CSV
+```
+
+**Ham CSV/PCAP, PDF, oturum anahtarları ve büyük sonuç dosyaları GitHub'a yüklenmez.** Veri kaynakları, dosya sayıları, toplam boyutlar ve WUSTL SHA-256 kaydı [veri kartında](docs/veri_karti.md); kaynak rapor ve analiz kodu sürümlerinin SHA-256 kayıtları [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Dosya bazlı 72 CSV envanteri yerel kaynak kayıtlardadır; bu depoda ayrı bir TSV manifesti yoktur. Kullanım ve erişim koşulları veri sağlayıcısına aittir.
+
+## Veri ön denetimi — özet
+
+| Veri seti | Kayıt sayısı | Temel bulgu |
+|---|---:|---|
+| CICIoMT2024 Wi-Fi/MQTT | 8.775.013 | 51 eğitim, 21 test CSV; 195 benzersiz ortak özellik satırı (357 test kaydı) |
+| WUSTL-EHMS-2020 | 16.318 | `SrcMac` değerlerinin normal/saldırı etiketiyle birebir örtüşmesi; yüksek sızıntı riski |
+
+Bunlar **yerel dosya inceleme kayıtlarından aktarılan ön bulgulardır**, bağımsız model testi değildir. Bu depo sürümünde ham veriler bulunmadığından tüm kayıtlar burada yeniden analiz edilmemiştir. CICIoMT2024'ün özellik CSV'lerinde cihaz/oturum kimliği bulunmadığı için oturum bağımsızlığı henüz doğrulanamaz. Ayrıntılar: [veri kartı](docs/veri_karti.md), [çakışma raporu](docs/cakisma_raporu.md).
+
+## Kurulum ve yazılım testleri
+
+Python 3.11 gereklidir. Aşağıdaki Windows PowerShell komutları depo kökünden çalıştırılır:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -28,7 +55,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-`py -3.11` kurulum bulamazsa önce `python --version` ile 3.11 sürümünü doğrulayın ve `python -m venv .venv` kullanın. Mevcut ortam Python 3.11.5 ile doğrulanmıştır; var olan `.venv` ortamını yeniden oluşturmak gerekmez. Test paketi 20 test içerir.
+`py -3.11` kurulum bulamazsa `python --version` ile Python 3.11 sürümünü doğrulayıp `python -m venv .venv` kullanın. Var olan `.venv` ortamını yeniden oluşturmak gerekmez.
 
 Linux/macOS:
 
@@ -38,107 +65,51 @@ python3.11 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-Önce **tamamen sentetik** örnek veride çalıştırın:
+**Sentetik örnek denetimi:**
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\00_csv_basliklari.py --data-dir examples\demo_train
 .\.venv\Scripts\python.exe scripts\01_veri_denetimi.py --train-dir examples\demo_train --test-dir examples\demo_test --label-column label --normal-label Benign --group-columns session_id --output-dir results\demo
 ```
 
-Çıktılar: `results/demo/audit.json` ve `results/demo/veri_karti.md`. Örnek veri bilerek **1 ortak satır ve 2 ortak oturum** içerir; amaç, denetimin bunları yakaladığını görmektir. **Bu sonuçlar CICIoMT2024 veya WUSTL-EHMS-2020 bulgusu değildir.**
+Örnek dosyalar bilerek ortak satır/oturum içerir; bunlar gerçek veri seti sonuçları değildir. `pytest` testleri yazılımın denetim kontrollerini sınar, model başarısını ölçmez.
 
-## Gerçek veri nereden alınır?
-
-1. **CICIoMT2024 (resmî kaynak):** <https://www.unb.ca/cic/datasets/iomt-dataset-2024.html>. WiFi_and_MQTT bölümünün CSV özellik verilerini, kaynağın tanımladığı **train** ve **test** dosya yapısını bozmadan indirin. Ana analizde Bluetooth verisini karıştırmayın.
-2. **WUSTL-EHMS-2020 (resmî kaynak):** <https://www.cs.wustl.edu/~jain/ehms/index.html>. Bu veri, ana veri setiyle birleştirilmeden ayrı raporlanacak.
-
-Verileri sırasıyla `data/ciciomt/train/`, `data/ciciomt/test/` ve `data/wustl/` içine koyun. `data/` ve `results/` **Git'e dahil edilmez**. Resmî sitelerdeki erişim koşullarına ve veri lisansına uyun.
-
-27 Kasım gerçek veri özeti [veri kartında](docs/veri_karti.md), yöntem ve sınırlar [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Ham veriler ayrı yerel veri hazırlama alanındadır; bu depoya kopyalanmaz. Aşağıdaki yollar yalnız yerel kullanım örnekleridir.
-
-İlk adım **gerçek CSV sütunlarını görmek**:
+**Gerçek CSV başlıklarını inceleme:**
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\00_csv_basliklari.py --data-dir data\ciciomt\train
 ```
 
-**Mevcut CICIoMT2024 72 CSV dosyasında etiket sütunu yoktur; aşağıdaki komut bu dosyalara doğrudan uygulanamaz.** Dosya adı–etiket manifesti için ayrı uyarlama gerekir; orijinal CSV değiştirilmez.
+CICIoMT2024 dosyalarında etiket sütunu bulunmaz; yerel ön denetimde etiketler dosya adından türetilmiştir. Mevcut `01_veri_denetimi.py` bir etiket sütunu gerektirir ve `--labels-from-filenames` seçeneğini desteklemez. Orijinal CSV'ler değiştirilmeden ayrı bir dosya–etiket manifesti/uyarlama katmanı hazırlanmalıdır. Bu depoda `04_dosya_butunlugu.py` bulunmaz.
 
-Etiket sütunu bulunan veriler için **gerçek** etiket sütunu ve normal sınıf adını kullanarak çalıştırın (aşağıdakiler sadece şablon):
+Etiket sütunu bulunan veri için `--label-column` ve doğrulanmış `--normal-label` değerleri kullanılır. `--max-rows` ile yapılan inceleme kısmi denetimdir. Depodaki denetim betiği etiket dışındaki ham metin özelliklerini kanonik sütun sırası ve SHA-256 ile karşılaştırır; sayısal eşdeğerlik veya cihaz bağımsızlığı sağlamaz. Yerel kaynak analizinin farklı yöntemi ve yeniden üretim sınırları [çakışma raporunda](docs/cakisma_raporu.md) açıklanmıştır.
 
-```powershell
-.\.venv\Scripts\python.exe scripts\01_veri_denetimi.py --train-dir data\ciciomt\train --test-dir data\ciciomt\test --label-column GERCEK_ETIKET_SUTUNU --normal-label GERCEK_NORMAL_ETIKET --output-dir results\ciciomt_audit
-```
-
-Oturum veya cihaz kimliğinin **hangi sütun olduğundan emin olduğunuzda** örneğin `--group-columns OturumSutunu` ekleyin. Bu alanı tahmin etmeyin. Sütun adları gerçekten farklıysa betik güvenli biçimde hata verir; veri şeması eşitlenmeden karşılaştırma yapılmaz.
-
-### Veri denetimi neleri raporlar?
-
-- Her kaynak CSV'nin **SHA-256** değeri ve okunan satır sayısı.
-- Eğitim/test sınıf dağılımı; normal etiket açıkça verilmişse normal örnek sayısı.
-- Bölme içi yinelenen özellik satırları ve bölmeler arası birebir ortak özellik satırları.
-- Aynı özelliklere farklı etiket verilmişse çelişkili kayıt sayısı.
-- Belirtilmişse eğitim/test arasında ortak cihaz/oturum kimlikleri.
-- Yalnız sütun adlarına göre **inceleme gerektiren** MAC/IP, cihaz, zaman ve oturum alanları.
-
-**Sınırlılık:** Kayıt hash'i, *etiket dışındaki bütün mevcut özelliklerin ham metin değerlerini* kullanır. Farklı akış kimliğiyle kaydedilmiş aynı trafiği tespit etmeyebilir; bu yüzden grup/kimlik ve dolaylı sızıntı analizi ayrıca yapılmalıdır. Sütun adının şüpheli görünmesi tek başına sızıntı kanıtı değildir. `--max-rows 1000` gibi kısmi denetimler tam sonuç diye raporlanmaz. Hash'ler satır içeriklerini dışa çıkarmadan karşılaştırma yapar; SHA dosya bütünlüğü için tutulur.
-
-## Proje yapısı
+## Proje dizini
 
 ```text
 iomt-leakage-aware-ids/
-├── README.md                    # araştırma, kaynaklar, komutlar
-├── KURULUM_WINDOWS.txt          # Windows 11 hızlı kurulum
-├── requirements.txt             # sabit test bağımlılıkları
-├── requirements-models.txt      # sonraki aşama, 5 ML modeli için aday sürümler
-├── .gitignore                   # veri ve büyük çıktılar Git dışı
-├── github.txt                   # doğrulanmış private GitHub bağlantısı
-├── configs/deney.yaml           # taslak: modeller/eşikler/tohumlar
-├── docs/protokol.md             # AS1–AS3, ölçümler, istatistik ve dondurma kapısı
-├── docs/veri_karti.md           # kapsamı belirtilmiş gerçek veri özeti
-├── docs/27_kasim_teslim_kontrol.md
-├── data/                         # indirilmiş veri; Git'e girmez
-├── results/                      # rapor/ham analiz; Git'e girmez
-├── examples/demo_train/         # yalnız sentetik CSV
-├── examples/demo_test/          # yalnız sentetik CSV
-├── scripts/00_csv_basliklari.py  # ilk sütun keşfi
-├── scripts/01_veri_denetimi.py   # veri kartı ve tekrar/çakışma denetimi
-├── src/audit_utils.py           # kanonik şema, hashing, dosya yardımcıları
-├── tests/                       # otomatik testler
-└── .github/workflows/ci.yml     # GitHub'da sürekli test
+├── README.md
+├── github.txt
+├── requirements.txt
+├── requirements-models.txt
+├── .gitignore
+├── configs/deney.yaml
+├── docs/
+│   ├── protokol.md
+│   ├── veri_karti.md
+│   └── cakisma_raporu.md
+├── data/                    # yerel ham veri; Git dışında
+├── results/                 # yerel sonuçlar; Git dışında
+├── examples/                # sentetik demo verileri
+├── scripts/                 # çalıştırılabilir analiz betikleri
+├── src/                     # denetim yardımcıları
+├── tests/                   # otomatik testler
+└── .github/workflows/ci.yml
 ```
 
-## GitHub teslim durumu
+## Yeniden üretilebilirlik ilkeleri
 
-Depo: [tunayozkahya/iomt-leakage-aware-ids](https://github.com/tunayozkahya/iomt-leakage-aware-ids), **PRIVATE**. Bağlantı `github.txt` içindedir. Mevcut depoda yeniden `git init` veya depo oluşturma işlemi yapılmaz. Sonraki değişikliklerde dosyalar tek tek incelenip açık dosya listesiyle eklenir.
-
-27 Kasım kontrolde bekleyen collaborator daveti yoktur ve erişim listesinde yalnız depo sahibi vardır. Danışmanın kullanıcı adı ve açık davet onayı beklenir. `protokol-v1` etiketi oluşturulmamıştır; gerçek veri denetiminin kalan sınırları ve deney kararları kesinleşmeden oluşturulmayacaktır.
-
-## Sonraki aşama
-
-2–14 Aralık: gerçek veri kartı, çakışma analizleri, doğrulama ayrımı, özellik sızıntısı ve eğitimden öğrenilen ön işleme pipeline'ının testi; ardından protokolün dondurulması. 15–28 Aralık: beş modelin eğitimi ve düşük FPR deneyleri. 15 Ocak: kaynak verimliliği ve tam rapor. Testten sonra sonuçlara bakarak eşik/hyperparametre değiştirilmez.
-
-## 27 Kasım revizyonu: gerçek veri / PDF işlemleri
-
-**Yeni eklenen dosyalar:**
-
-- `src/split_guards.py`: eğitim, doğrulama ve test için eş satır/grup çakışması kontrolü ve ana koşulun şüpheli sütunlar konusunda koruması. **Bölme yapmaz veya model eğitmez.**
-- `tests/test_split_guards.py`: üç bölme kontrolü ve şüpheli sütunlar için testler.
-- `scripts/02_wustl_resmi_indir.py`: WUSTL-EHMS-2020 CSV'yi sabit resmî üniversite kaynak URL'sinden `data/wustl/` içine indirir; mevcut dosyayı ezmez, SHA-256 ve dosya boyutunu kaydeder. Bunu *internet erişimi olan kendi bilgisayarında* çalıştır:
-
-  ```powershell
-  .\.venv\Scripts\python.exe scripts\02_wustl_resmi_indir.py
-  ```
-
-  İndirme gerçekleştiğinde `data/wustl/indirme_kaydi.json` oluşturulur; veri kendiliğinden incelenmiş veya WUSTL için train/test ayrımı oluşturulmuş **olmaz**.
-- `scripts/03_pdf_adlandir.py`: gerçekten mevcut 19 PDF için kullanıcının **doğruladığı** isim eşlemelerini dosya adı olarak uygular. İlk olarak yedek al; ardından manifestte `old_name,new_name` sütunlarını doldur. Ön izleme:
-
-  ```powershell
-  .\.venv\Scripts\python.exe scripts\03_pdf_adlandir.py --pdf-dir "C:\PDF_KLASORU" --manifest "C:\pdf_esleme.csv"
-  ```
-
-  Ön izleme doğruysa *bilinçli olarak* `--apply` ekle. Dosyaları görmeden adları tahmin etme.
-
-**CICIoMT2024:** `https://www.unb.ca/cic/datasets/iomt-dataset-2024.html` resmi indirme formundan edinilmelidir. WiFi_and_MQTT/attacks/csv altındaki train/test dosyaları korunmalıdır. Resmî dosyalar sınıfa göre ayrılmış fakat CSV'de etiket sütunu yoksa, mevcut `01_veri_denetimi.py` betiğine sahte `label` sütunu ekleyerek orijinal dosyaları değiştirme; önce dosya isimleri ile etiketleri doğrula ve etiketlemeyi proje içinde ayrı bir dönüştürme/manifest katmanı olarak tasarla. Bu yetenek henüz mevcut betiğe uygulanmadı.
-
-**Gerçek veri raporu ve GitHub durumları:** Private depo ve gerçek veri rapor özetleri mevcuttur. Ham veriler, PDF'ler, çerezler ve yerel sonuçlar Git dışında tutulur. [Güncel kapanış durumu](docs/27_kasim_son_durum.md), önceki ZIP hazırlık raporlarının tarihsel durum ifadelerinin yerini alır.
+- Her deneyde kullanılan `configs/deney.yaml` ve ilgili Git commit kaydedilir.
+- Ön işleme yalnız eğitim verisi üzerinden öğrenilir; test verisiyle eşik, özellik veya model seçilmez.
+- Model eğitimi ve kilitli testten önce protokol ve ayarlar gözden geçirilerek sürüm etiketiyle dondurulur.
+- Etiket vekili kimlik alanları ana deneyde kontrol edilir; sızıntıya elverişli özellikleri içeren koşul ayrı raporlanır.
+- Eksik veya henüz bağımsız doğrulanmamış bulgular kesin sonuç olarak sunulmaz.
