@@ -1,4 +1,4 @@
-# Ön kayıt için aday tasarım — veri kartından sonra 4 Aralık'a kadar sonlandırılacak.
+
 project: iomt-leakage-aware-ids
 datasets:
   primary: CICIoMT2024_WiFi_MQTT_CSV
