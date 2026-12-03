@@ -1,67 +1,87 @@
-# Gerçek veri kartı — BİL718 IoMT saldırı tespiti
+# Gerçek veri kartı — 4 Aralık 2026
 
-**Durum:** 27 Kasım 2026 tarihli yerel dosya indirme ve veri inceleme kayıtlarından derlenmiş ön denetim. Sayılar yerel analiz raporlarından aktarılmıştır; ham CSV dosyaları bu depoda bulunmadığından bu sürümde 8,8 milyon kayıt yeniden taranmamıştır. Model eğitimi veya kilitli test ölçümü henüz yapılmamıştır.
+Kod commit'i: `57ce271ec0c90f1e5dbb729ccfc118c704b7695e`
 
-## Veri setlerinin rolü ve kapsamı
+Bu belge scripts/01_veri_denetimi.py --real-data tarafından gerçek kaynaklardan üretilmiştir.
+Kaynak konumlarını CICIOMT_ROOT ve WUSTL_FILE ortam değişkenlerinde yerel olarak tanımlayın.
+Kişisel yollar depoya kaydedilmez. Komut depo kökünde çalıştırılır:
 
-| Alan | CICIoMT2024 — Wi-Fi/MQTT | WUSTL-EHMS-2020 |
-|---|---|---|
-| Çalışmada rol | Birincil veri seti | **Ayrı** ikincil analiz; iki veri seti birleştirilmez |
-| Resmî bilgi | <https://www.unb.ca/cic/datasets/iomt-dataset-2024.html> | <https://www.cs.wustl.edu/~jain/ehms/index.html> |
-| Ham veri edinme | Erişim/kayıt gerektiren <https://cicresearch.ca/IOTDataset/CICIoMT2024/> | <https://www.cse.wustl.edu/~jain/ehms/ftp/wustl-ehms-2020_with_attacks_categories.csv> |
-| Kullanılan bölüm | `WiFI_and_MQTT/attacks/CSV/train` ve `test` (profiling, Bluetooth, PCAP hariç) | `wustl-ehms-2020_with_attacks_categories.csv` |
-| Sağlayıcı bölmesi | **51 train + 21 test** CSV; bozulmadan korunur | Tek CSV; ayrı eğitim/doğrulama/test bölmeleri henüz kesinleşmedi |
-| Dosya boyutu | **2.277.424.418 bayt** (~2,12 GiB) | **3.946.888 bayt** |
-| Ham kayıt sayısı | **8.775.013** | **16.318** |
-| Sütun sayısı | Dosya başına **45 sayısal özellik**, dosya içinde `Label` sütunu yok | **45 sütun**, etiket `Label` ve saldırı türü bilgisi |
-| Kaynak bütünlüğü | 72/72 dosya envanter/boyut/başlık kontrolü; 0 bildirilen bozuk dosya | İndirme sırasında boyut/SHA-256 kontrolü |
-| Lisans/yeniden dağıtım | Ham veriler GitHub'da paylaşılmaz; sağlayıcının kullanım koşulları kontrol edilir | Ham veri GitHub'da paylaşılmaz; sağlayıcının kullanım koşulları kontrol edilir |
+```powershell
+python scripts/01_veri_denetimi.py --real-data --ciciomt-root "$env:CICIOMT_ROOT" --wustl-file "$env:WUSTL_FILE" --output-dir docs
+```
 
-## CICIoMT2024: dosyalar, etiketler ve dağılım
+Kaynaklar: [CICIoMT2024](https://www.unb.ca/cic/datasets/iomt-dataset-2024.html), [WUSTL](https://www.cs.wustl.edu/~jain/ehms/index.html). Ham verilerin yeniden dağıtımı yapılmaz; sağlayıcı koşulları geçerlidir.
 
-Özgün CSV'de sınıf etiketi sütunu yoktur. **İkili görev için** `Benign_...` dosyaları `0 = normal`, diğer resmî saldırı-senaryosu dosyaları `1 = saldırı` olarak yorumlanır. Etiketin dosya adından türetilmesi dosya–sınıf eşleştirmesinin ayrıca doğrulanmasını gerektirir. Çok parçalı dosyalar (`ICMP1…8`, `UDP1…8` vb.) ayrı bağımsız sınıflar olarak değerlendirilmemelidir.
+Makine çıktısı: [veri_denetimi.json](veri_denetimi.json). Dosya–etiket ve SHA-256 manifesti: [kaynak_manifesti.json](kaynak_manifesti.json).
 
-| Bölme | CSV dosyası | Toplam satır | Normal | Saldırı |
-|---|---:|---:|---:|---:|
-| Sağlayıcı train | 51 | 7.160.831 | **192.732** | 6.968.099 |
-| Sağlayıcı test | 21 | 1.614.182 | **37.607** | 1.576.575 |
-| **Toplam** | **72** | **8.775.013** | **230.339** | **8.544.674** |
+## CICIoMT2024 Wi-Fi/MQTT
 
-**Bütünlük kaydı:** 72 CSV'nin özgün adı, bölmesi, boyutu ve SHA-256 değeri yerel `ciciomt2024_official_72_full_stats.json` kaydındadır; bu depoda ayrı bir TSV manifesti bulunmaz. Kaynak kayıtların sürüm hash'leri [çakışma raporunda](cakisma_raporu.md) korunur. 51 eğitim dosyası toplam **1.864.515.482**, 21 test dosyası **412.908.936** bayttır. Önceden indirilmiş 25 dosyanın yeni indirilen karşılıklarıyla SHA-256 eşleşmesi **25/25**; fark **0**. Kaynak CSV'lerde eksik/NaN/Inf satır sayısı raporda **0** olarak bildirilmiştir.
+| Bölme | Dosya | Kayıt | Normal (0) | Saldırı (1) | Ek tekrar |
+|---|---:|---:|---:|---:|---:|
+| train | 51 | 7160831 | 192732 | 6968099 | 5119 |
+| test | 21 | 1614182 | 37607 | 1576575 | 2065 |
 
-### Tekrarlı kayıt ve sağlayıcı bölmesinin bağımsızlığı
+Toplam **8775013** kayıt; **230339** normal (%2.6249); 2277424418 bayt. Eksik/NaN/Inf içeren bildirilen satır: 0.
 
-- **Eğitim/test arasında ortak benzersiz özellik satırı:** **195**.
-- **Test tarafında bu ortak özellikleri taşıyan toplam satır sayısı:** **357** (**1.614.182 test satırının yaklaşık %0,0221'i**). Bu iki sayı birbirinin yerine kullanılmamalıdır.
-- Çakışma raporuna göre bu örnekler **`Recon-Port_Scan`** saldırı türündedir.
-- **Normal–saldırı etiket çelişkisi:** bildirilen **0**.
-- Bölme içindeki fazladan tekrar sayısı eğitimde **5.119**, testte **2.065**; benzersiz satır sayıları sırasıyla **7.155.712** ve **1.612.117** olarak raporlanmıştır.
-- Ortak 195 vektör eğitimde **361** kayda karşılık gelir (%0,0050). Bu sayı benzersiz vektör sayısından ayrıdır.
-- **Oturum, cihaz, IP/MAC ve zaman damgası çakışmaları CSV'den doğrulanamaz:** 45 özellik içinde bu kimlik alanları bulunmamaktadır. Ham PCAP/metadata olmadan oturum ve cihaz bağımsızlığı iddia edilmez.
+### Saldırı ailesi dağılımları
 
-Bu bulgular sağlayıcının train/test ayrımının satır düzeyinde tümüyle ayrık olmadığını göstermektedir. Bunun model performansını ne kadar etkilediği **henüz ölçülmedi**. Detaylar [`docs/cakisma_raporu.md`](cakisma_raporu.md) dosyasındadır.
+| Aile | Train | Test |
+|---|---:|---:|
+| ARP_Spoofing | 16047 | 1744 |
+| Benign | 192732 | 37607 |
+| MQTT-DDoS-Connect_Flood | 173036 | 41916 |
+| MQTT-DDoS-Publish_Flood | 27623 | 8416 |
+| MQTT-DoS-Connect_Flood | 12773 | 3131 |
+| MQTT-DoS-Publish_Flood | 44376 | 8505 |
+| MQTT-Malformed_Data | 5130 | 1747 |
+| Recon-OS_Scan | 16832 | 3834 |
+| Recon-Ping_Sweep | 740 | 186 |
+| Recon-Port_Scan | 83981 | 22622 |
+| Recon-VulScan | 2173 | 1034 |
+| TCP_IP-DDoS-ICMP | 1537476 | 349699 |
+| TCP_IP-DDoS-SYN | 801962 | 172397 |
+| TCP_IP-DDoS-TCP | 804465 | 182598 |
+| TCP_IP-DDoS-UDP | 1635956 | 362070 |
+| TCP_IP-DoS-ICMP | 416292 | 98432 |
+| TCP_IP-DoS-SYN | 441903 | 98595 |
+| TCP_IP-DoS-TCP | 380384 | 82096 |
+| TCP_IP-DoS-UDP | 566950 | 137553 |
 
-## WUSTL-EHMS-2020: özgün tek CSV
+## WUSTL-EHMS-2020
 
-- **Dosya:** `wustl-ehms-2020_with_attacks_categories.csv`
-- **SHA-256:** `8359da96154fa60247df9d75e52d232077acb9886c09c36de2a0aaaee6cf2c25`
-- **Boyut:** 3.946.888 bayt; **16.318 satır**, 45 sütun; bildirilen eksik değer **0**, birebir/özellik tekrarı **0**.
-- **Normal (`Label=0`): 14.272 (%87,46)**.
-- **Saldırı (`Label=1`): 2.046 (%12,54)**; bunun **1.124'ü Spoofing**, **922'si Data Alteration**.
-- **Kritik etiket vekili:** `SrcMac` yalnızca iki benzersiz değer içerir; yerel sınıf çapraz tablosuna göre değerlerden biri yalnız normal, diğeri yalnız saldırı örneklerinde gözlenmiştir. Bu, **çok güçlü bir etiket sızıntısı riski** oluşturur. Bu gözlem dosyaya özgüdür; yeni trafik için genelleme kanıtı değildir. Kimlik alanlarının ele alınması mevcut AS1 protokolüne tabidir; burada yeni özellik dışlama kararı alınmaz.
-- `Sport` 16.314 farklı değere sahip olup bildirilen dağılımda sınıflar arası ortak değer gözlenmemiştir; birincil analize almadan önce olası kimlik vekili işlevi denetlenmelidir.
-- `SrcAddr`, `DstAddr`, `Dport`, `DstMac`, `Dir`, `SrcGap`, `DstGap` alanları raporda sabit (tek değerli) olarak saptanmıştır; kesin özellik dışlama kararı ön işleme protokolünde belgelenir.
-- **Bölme durumu:** Ham kaynağın tek CSV olması nedeniyle bağımsız train/validation/test bölmeleri oluşturulmamıştır; bu veriye ait **eğitim–test çakışması 0** diye bir sonuç verilmez.
+- Kayıt: **16318**; sütun: 45.
+- Normal/saldırı: 14272 / 2046.
+- Kategoriler: `{'normal': 14272, 'Data Alteration': 922, 'Spoofing': 1124}`.
+- SHA-256: `8359da96154fa60247df9d75e52d232077acb9886c09c36de2a0aaaee6cf2c25`; boyut: 3946888 bayt.
+- Tam satır/özellik ek tekrarları: 0 / 0.
+- Eksik hücreler: `{}`.
+- Label ve Attack Category model girdisi değildir ve özellik tekrarından dışlanmıştır.
 
-`Label` ve `Attack Category` hedef bilgisi taşır ve model girdisi olmamalıdır. Etiket sütunları dışındaki özelliklerde bildirilen çelişkili vektör sayısı 0'dır. Ham MAC/IP değerleri yayımlanmaz.
+## Doğrulama sınırı
 
-## Düşük FPR çalışması için verinin elverişliliği
+Normal sayıları sağlayıcı bölmelerine aittir. Eğitimden doğrulama ayrılmadı; %1 FPR için gerçek doğrulama normal sayısı henüz yoktur.
 
-CICIoMT2024'te sağlayıcının **train** dosyasında 192.732 normal, **test** dosyasında 37.607 normal satır bildirilmiştir. Bu sayılar **doğrulama bölümündeki** normal örnek sayısı değildir; o bölüm henüz eğitimden ayrılmadı. Dolayısıyla %1 FPR eşiğinin kararlılığına ilişkin kesin hüküm verilemez. WUSTL'deki 14.272 normal kayıt da bölme öncesi toplamdır. `docs/protokol.md` içindeki aday asgari normal sayısı ve %1/%5 FPR eşik kuralları test sonuçları görülmeden değerlendirilmelidir.
+Çakışma ve SrcMac sonuçları: [cakisma_raporu.md](cakisma_raporu.md).
 
-## Yeniden üretilebilirlik ve mahremiyet
+## Yöntem ve yorum sınırları
 
-1. Ham veri denetim bulgularının kaynakları, yerel `BIL718_Veri_Hazirlama/reports/` dizinindeki JSON istatistikleri, CSV envanterleri ve raporlardır. Kaynak analiz betikleri ve ara çıktılar bu depo sürümüne henüz eklenmediğinden tüm bulguların bu depodan tek komutla bağımsız üretilebilir olduğu iddia edilmez.
-2. WUSTL dosya hash'i ile dayanak rapor/kod SHA-256 kayıtları bu depoda saklanır; 72 CSV'nin dosya bazlı manifesti yerel kaynak kayıtlardadır; **ham CSV, PCAP, oturum çerezi, giriş bilgisi, kişisel veri veya yayınevi PDF'leri GitHub'a yüklenmez**.
-3. Mevcut `scripts/01_veri_denetimi.py` etiket sütunu gerektirir; dosya adından etiketleme kipi veya ayrı dosya bütünlüğü betiği bu sürümde yoktur. Yerel kaynak analizinin tüm sonuçlarını tek komutla yeniden üretme iddiası kurulmaz.
-4. **Hiçbir model eğitilmemiş**, test performansı raporlanmamış, deney protokolü henüz `protokol-v1` etiketiyle dondurulmamıştır.
+- CICIoMT: aynı sıradaki 45 sütun zorunludur. Boş olmayan fiziksel satırın
+  baş/son boşlukları kırpılır; kalan baytların 128 bit BLAKE2b özeti karşılaştırılır.
+  Tırnaklı/çok satırlı CSV bu kipte kabul edilmez. Kaynak dosya bütünlüğü ayrıca
+  özgün baytların SHA-256 özetiyle ölçülür; başlık ve satır sonları buna dahildir.
+- WUSTL: CSV ayrıştırılır; tam satır tuple'ları ve Label/Attack Category çıkarılmış
+  özellik tuple'ları ayrı karşılaştırılır. Ham MAC/IP değerleri yayımlanmaz.
+- Bu işlemler metinsel kayıt eşitliğini denetler. `1` ile `1.0` sayısal olarak
+  eşdeğer olsa da farklıdır. CICIoMT hash eşitliği ayrıca bayt bayt doğrulanmaz;
+  teorik hash çakışması olasılığı vardır. Yöntem eski yerel CICIoMT analiziyle
+  aynıdır; sentetik kipin kanonik JSON/SHA-256 yöntemiyle karıştırılmamalıdır.
+- Satır eşitliği cihaz/oturum bağımsızlığı değildir. CICIoMT özellik CSV'lerinde
+  güvenilir cihaz/oturum kimliği yoktur; bağımsızlık ölçülmedi. WUSTL tek CSV'dir;
+  train/test bölmesi oluşturulmadı, bölmeler arası çakışma sonucu **bilinmiyor**.
+- Dosya adından etiketleme, configs/ciciomt_labels.json içindeki açık eşlemeye
+  dayanır. Manifest dışı/eksik dosya hata verir; bilinmeyen dosya saldırı sayılmaz.
+- Eksik/NaN/Inf taraması veri kalitesi göstergesidir; fiziksel ölçüm geçerliliğini
+  kanıtlamaz. Kaynak SHA-256 yerel sürümü tanımlar, yayıncı imzası değildir.
+- Hiçbir model eğitilmedi, kilitli test performansı ölçülmedi, doğrulama bölmesi
+  oluşturulmadı. Bunlar AS1–AS3 cevapları değil gerçek veri ön denetim sonuçlarıdır.
+- Sentetik testler yazılım davranışını sınar; bu gerçek veri sayılarının yerine geçmez.

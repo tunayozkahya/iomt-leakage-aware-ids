@@ -34,7 +34,7 @@ data/
 └── wustl/           # özgün WUSTL CSV
 ```
 
-**Ham CSV/PCAP, PDF, oturum anahtarları ve büyük sonuç dosyaları GitHub'a yüklenmez.** Veri kaynakları, dosya sayıları, toplam boyutlar ve WUSTL SHA-256 kaydı [veri kartında](docs/veri_karti.md); kaynak rapor ve analiz kodu sürümlerinin SHA-256 kayıtları [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Dosya bazlı 72 CSV envanteri ve WUSTL özeti `docs/kaynak_manifesti.json` içindedir; dosya–etiket sözleşmesi `configs/ciciomt_labels.json` ile sürümlenir. Kullanım ve erişim koşulları veri sağlayıcısına aittir.
+**Ham CSV/PCAP, PDF, oturum anahtarları ve büyük sonuç dosyaları GitHub'a yüklenmez.** Veri kaynakları, dosya sayıları, toplam boyutlar ve WUSTL SHA-256 kaydı [veri kartında](docs/veri_karti.md); analiz kodunun commit ve SHA-256 kayıtları [makine çıktısında](docs/veri_denetimi.json), çakışma sonuçları [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Dosya bazlı 72 CSV envanteri ve WUSTL özeti `docs/kaynak_manifesti.json` içindedir; dosya–etiket sözleşmesi `configs/ciciomt_labels.json` ile sürümlenir. Kullanım ve erişim koşulları veri sağlayıcısına aittir.
 
 ## Veri ön denetimi — özet
 
