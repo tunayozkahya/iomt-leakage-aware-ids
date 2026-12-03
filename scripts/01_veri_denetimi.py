@@ -246,6 +246,11 @@ def run(train_dir: Path, test_dir: Path, label_column: str,
 
 
 def main() -> None:
+    # Gerçek kaynaklar ayrı şema/etiket sözleşmesine sahiptir; demo API'si korunur.
+    if "--real-data" in sys.argv:
+        from src.real_data_audit import main as real_main
+        real_main(sys.argv[1:])
+        return
     parser = argparse.ArgumentParser(
         description="CSV veri kartı, SHA-256, etiket, tekrar ve bölme çakışması denetimi")
     parser.add_argument("--train-dir", type=Path, required=True)
