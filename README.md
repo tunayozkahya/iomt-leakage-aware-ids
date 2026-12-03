@@ -34,7 +34,7 @@ data/
 └── wustl/           # özgün WUSTL CSV
 ```
 
-**Ham CSV/PCAP, PDF, oturum anahtarları ve büyük sonuç dosyaları GitHub'a yüklenmez.** Veri kaynakları, dosya sayıları, toplam boyutlar ve WUSTL SHA-256 kaydı [veri kartında](docs/veri_karti.md); kaynak rapor ve analiz kodu sürümlerinin SHA-256 kayıtları [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Dosya bazlı 72 CSV envanteri yerel kaynak kayıtlardadır; bu depoda ayrı bir TSV manifesti yoktur. Kullanım ve erişim koşulları veri sağlayıcısına aittir.
+**Ham CSV/PCAP, PDF, oturum anahtarları ve büyük sonuç dosyaları GitHub'a yüklenmez.** Veri kaynakları, dosya sayıları, toplam boyutlar ve WUSTL SHA-256 kaydı [veri kartında](docs/veri_karti.md); kaynak rapor ve analiz kodu sürümlerinin SHA-256 kayıtları [çakışma raporunda](docs/cakisma_raporu.md) bulunur. Dosya bazlı 72 CSV envanteri ve WUSTL özeti `docs/kaynak_manifesti.json` içindedir; dosya–etiket sözleşmesi `configs/ciciomt_labels.json` ile sürümlenir. Kullanım ve erişim koşulları veri sağlayıcısına aittir.
 
 ## Veri ön denetimi — özet
 
@@ -43,7 +43,7 @@ data/
 | CICIoMT2024 Wi-Fi/MQTT | 8.775.013 | 51 eğitim, 21 test CSV; 195 benzersiz ortak özellik satırı (357 test kaydı) |
 | WUSTL-EHMS-2020 | 16.318 | `SrcMac` değerlerinin normal/saldırı etiketiyle birebir örtüşmesi; yüksek sızıntı riski |
 
-Bunlar **yerel dosya inceleme kayıtlarından aktarılan ön bulgulardır**, bağımsız model testi değildir. Bu depo sürümünde ham veriler bulunmadığından tüm kayıtlar burada yeniden analiz edilmemiştir. CICIoMT2024'ün özellik CSV'lerinde cihaz/oturum kimliği bulunmadığı için oturum bağımsızlığı henüz doğrulanamaz. Ayrıntılar: [veri kartı](docs/veri_karti.md), [çakışma raporu](docs/cakisma_raporu.md).
+Bunlar **gerçek CSV denetimi bulgularıdır**, model performansı değildir. `scripts/01_veri_denetimi.py --real-data` kaynak dosyaları değiştirmeden bu sayıları üretir. Makine çıktısı `docs/veri_denetimi.json`, kod commit'i ve komutlar veri kartındadır. Cihaz/oturum bağımsızlığı CSV satır eşitliğinden çıkarılamaz.
 
 ## Kurulum ve yazılım testleri
 
@@ -79,9 +79,27 @@ python3.11 -m venv .venv
 .\.venv\Scripts\python.exe scripts\00_csv_basliklari.py --data-dir data\ciciomt\train
 ```
 
-CICIoMT2024 dosyalarında etiket sütunu bulunmaz; yerel ön denetimde etiketler dosya adından türetilmiştir. Mevcut `01_veri_denetimi.py` bir etiket sütunu gerektirir ve `--labels-from-filenames` seçeneğini desteklemez. Orijinal CSV'ler değiştirilmeden ayrı bir dosya–etiket manifesti/uyarlama katmanı hazırlanmalıdır. Bu depoda `04_dosya_butunlugu.py` bulunmaz.
+### Gerçek iki veri setini tek komutla denetleme
 
-Etiket sütunu bulunan veri için `--label-column` ve doğrulanmış `--normal-label` değerleri kullanılır. `--max-rows` ile yapılan inceleme kısmi denetimdir. Depodaki denetim betiği etiket dışındaki ham metin özelliklerini kanonik sütun sırası ve SHA-256 ile karşılaştırır; sayısal eşdeğerlik veya cihaz bağımsızlığı sağlamaz. Yerel kaynak analizinin farklı yöntemi ve yeniden üretim sınırları [çakışma raporunda](docs/cakisma_raporu.md) açıklanmıştır.
+Mevcut kaynakları yeniden indirmeden kullanın. `CICIOMT_ROOT` ortam değişkeni, `train/` ve `test/` içeren CICIoMT kaynak dizinini; `WUSTL_FILE` özgün tek CSV dosyasını göstermelidir. Kişisel mutlak yolları belge veya commit içine yazmayın. Ham dosyalar Git dışındaki mevcut konumlarında kalabilir.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/01_veri_denetimi.py --real-data --ciciomt-root "$env:CICIOMT_ROOT" --wustl-file "$env:WUSTL_FILE" --output-dir docs
+```
+
+Linux/macOS ortam değişkenleriyle:
+
+```bash
+.venv/bin/python scripts/01_veri_denetimi.py --real-data --ciciomt-root "$CICIOMT_ROOT" --wustl-file "$WUSTL_FILE" --output-dir docs
+```
+
+Önce denetim kodunu ve etiket manifestini commit edin: gerçek veri kipi bu dosyalarda bekleyen değişiklik varsa durur. Sonra yukarıdaki komutu çalıştırın. Üretilen `docs/veri_karti.md`, `docs/cakisma_raporu.md`, `docs/veri_denetimi.json` ve `docs/kaynak_manifesti.json` ayrı çıktı commit'ine girer. Kod commit'i ve kod dosyalarının SHA-256 değerleri çıktıda otomatik kaydedilir. Aynı kod/kaynaklarla çıktı deterministiktir.
+
+CICIoMT2024 etiketsiz 45 özellik CSV'si için `configs/ciciomt_labels.json` dosya–aile–ikili etiket eşlemesini kullanır: Benign=0, listelenmiş saldırılar=1. Eksik veya manifest dışı CSV sessizce atlanmaz. Sağlayıcı bölmesi korunur. WUSTL tek CSV olarak denetlenir; `Label` ve `Attack Category` özellik tekrarından dışlanır. `SrcMac` ile sınıf ilişkisi yalnız toplulaştırılmış değer sayılarıyla açıklanır; ham adresler veya kişisel kaynak yolları çıktılara yazılmaz.
+
+Gerçek kip tüm kayıtları tarar, örnekleme yapmaz ve benzersiz ortak vektörlerle bu vektörlerin her bölmedeki kayıt çokluklarını ayrı verir. CICIoMT'te kırpılmış satır baytlarının BLAKE2b hash eşitliği, WUSTL'de ayrıştırılmış metin tuple eşitliği kullanılır. `1` ve `1.0` birleştirilmez. Satır eşitliği sayısal eşdeğerlik veya cihaz/oturum bağımsızlığı anlamına gelmez. CICIoMT yöntemi önceki yerel `organize_and_verify_72.py`, WUSTL yöntemi `analyze_wustl.py` analizlerinden uyarlanmıştır; eski betiklerin taşıma/silme adımları alınmamıştır. Counter tabanlı tam tarama için yeterli RAM gerekir; bu veri hacminde birkaç GiB boş bellek ayırın.
+
+Eski sentetik kip ve `--max-rows` desteği korunur. Sentetik çıktılar `results/demo` altında kalır; gerçek veri kartının yerine kullanılmaz.
 
 ## Proje dizini
 
