@@ -124,6 +124,14 @@ iomt-leakage-aware-ids/
 └── .github/workflows/ci.yml
 ```
 
+## Mevcut Word güncelleme betiği
+
+`scripts/belge_guncelle_04_aralik.py`, daha önce kullanılan 4 Aralık güncelleme betiğinin sürümlenen kopyasıdır. Kapak tarihini, AS2 açıklamasını, veri/GitHub bilgilerini, AS1–AS3 ve takvim tablolarını, kullanım beyanını ve Ek A notlarını mevcut Word üzerinde günceller. Akademik veya karma üslup alternatiflerini üreten betikler bu depoya alınmamıştır.
+
+Girdi bağımlılığı `BIL718_27_Kasim_Kapakli_Tek_Font_Dogal_Akademik.docx` dosyasının özgün paragraf metinleri ve tablo sırasıdır; herhangi bir DOCX üzerinde genel amaçlı çalışmaz. Python ve `python-docx` gerekir; belge işleme bağımlılığı mevcut veri denetimi `requirements.txt` dosyasına dahil değildir ve kullanılan kesin paket sürümü kayıtlı değildir. `--input` ve `--output` yolları açıkça verilmelidir. Kişisel Downloads yolu yerine depodaki kopyada yalnız göreli varsayılan girdi adı kullanılır; özgün yerel betik korunmuştur.
+
+Betik mevcut veri sonuçlarını yeniden hesaplamaz; içindeki tarihli metin ve sayıları belgeye aktarır. Varsayılan çıktısı `BIL718_04_Aralik_Teslim_Belgesi.docx` olup seçilen nihai `BIL718_04_Aralik_Teslim_Belgesi_Duzenlenmis.docx` ile aynı dosya değildir. `belge_son_duzeltmeler.py`, 4 Aralık kontrolünde Downloads ve BIL718_GUNCEL altında bulunamadı. Son düzenlemelerin üretim zinciri ve nihai dosyanın birebir yeniden üretimi **doğrulanmamıştır**. Bu ekleme sırasında betik çalıştırılmamış, Word içeriği veya meta verileri değiştirilmemiştir. Kaynak Word dosyaları Git dışında kalır.
+
 ## Yeniden üretilebilirlik ilkeleri
 
 - Her deneyde kullanılan `configs/deney.yaml` ve ilgili Git commit kaydedilir.
