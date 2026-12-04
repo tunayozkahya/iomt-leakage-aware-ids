@@ -126,7 +126,6 @@ iomt-leakage-aware-ids/
 
 ## Belge üretim yöntemi
 
-Word belgesinin programatik güncellenmesinde Python ve `python-docx` kullanılmıştır. Nihai düzenlenmiş belgenin tam yeniden üretilebilirliği doğrulanmamıştır. Kaynak Word dosyaları Git dışında kalır.
 
 ## Yeniden üretilebilirlik ilkeleri
 
