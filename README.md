@@ -124,7 +124,6 @@ iomt-leakage-aware-ids/
 └── .github/workflows/ci.yml
 ```
 
-## Belge üretim yöntemi
 
 
 ## Yeniden üretilebilirlik ilkeleri
