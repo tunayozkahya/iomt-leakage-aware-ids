@@ -1,0 +1,40 @@
+{
+  "classes": [
+    "normal",
+    "attack"
+  ],
+  "train_unique": 4502507,
+  "train_excess": 2658324,
+  "inner_unique": 3616687,
+  "validation_unique": 885820,
+  "mixed_train": 0,
+  "shared_internal": 0,
+  "inner_affected": [
+    0,
+    0
+  ],
+  "validation_affected": [
+    0,
+    0
+  ],
+  "test_unique": 890156,
+  "shared_external": 1801,
+  "train_affected": [
+    0,
+    658515
+  ],
+  "test_affected": [
+    0,
+    217876
+  ],
+  "retained": [
+    37607,
+    1358699
+  ],
+  "policy_v1": "84e1419fb411bb52940e3b0b62c4f1955c687fb0c17257da3f1bd5425b0e1e5f",
+  "policy_v2": "637373cf3b8524bb6e802fce2652545a7c8951dbb86438410df25ef23a1b14f1",
+  "validation_sha256": "0311834c7c221f1d32f534a4a74804538fc71d48044fb26486a33312641feef8",
+  "keep_sha256": "9cab6e443c4c368d4f03f2b57486cce70fb996256594b40a167d6eb0c073a90b",
+  "additional_excluded": 0,
+  "order": "kaynak_manifesti.json test order, True=retain for AC and BC"
+}

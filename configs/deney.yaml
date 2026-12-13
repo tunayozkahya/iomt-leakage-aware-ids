@@ -1,25 +1,61 @@
-
 project: iomt-leakage-aware-ids
+study_status: frozen
+protocol_version: v1
+frozen_on: "2026-12-14"
+protocol_tag: protokol-v1
 datasets:
   primary: CICIoMT2024_WiFi_MQTT_CSV
   secondary_separate: WUSTL-EHMS-2020
 labeling:
   binary_positive: attack
-  map_to_binary: "Benign/Normal -> 0; diğer gerçek saldırı etiketleri -> 1 (dosya incelendikten sonra doğrula)"
+  manifest: configs/ciciomt_labels.json
+  normal: 0
+  attack: 1
 validation:
   source: provider_train_only
   fraction: 0.20
-  prefer_group_by_device_or_session: true
+  seed: 11
   no_test_tuning: true
+  manifest: docs/bolme_20261214.json
+  group: numeric_float64_except_IAT
+  unique_groups: 4502507
+  excess: 2658324
+  shared: 0
+  inner_train: {normal: 154186, attack: 5574472}
+  validation: {normal: 38546, attack: 1393627}
+features:
+  policy: configs/ozellikler.yaml
+  A: {condition: control, count: 45}
+  B: {condition: main, count: 44}
+  C: {condition: sensitivity, count: 42, inherit_parameters: B, trials: 0}
+  nmi: {source: inner_train, quantiles: 20, sensitivity_mode_fraction: 0.90}
+test:
+  C_audit: docs/kosul_c_42.json
+  masks: {AB: test_keep44.npy, AC: test_keep42.npy, BC: test_keep42.npy}
+  original: {normal: 37607, attack: 1576575}
+  sensitivity: {normal: 37607, attack: 1358699}
+  shared_vectors: 1801
+  keep_sha256: 9cab6e443c4c368d4f03f2b57486cce70fb996256594b40a167d6eb0c073a90b
+preprocessing: {require_post_cast_overlap_audit: true, fit: inner_train, numeric: median, category: one_hot_unknown_bucket, standardize_only: logistic_regression}
 models: [logistic_regression, random_forest, xgboost, lightgbm, catboost]
 hyperparameter_search:
-  planned_trials_per_model: 20
-  rationale: comparable_evaluation_budget
+  config: configs/model_arama.yaml
+  search_conditions: [A, B]
+  planned_trials_per_model_per_condition: 20
+  search_fits: 200
+  final_fits: 50
+  sensitivity_fits: 25
+  total_fits: 275
+  seed: 11
+  selection: [recall_at_1pct_fpr, average_precision, lowest_trial_id]
 seeds: [11, 23, 47, 71, 101]
 fpr_targets: [0.01, 0.05]
 low_fpr:
+  validation_fp_limits: [385, 1927]
   normal_validation_minimum_for_primary_claim: 2000
-  if_insufficient: report_as_exploratory_not_confirmatory
+  if_insufficient: exploratory_at_1pct
+  rule: score_greater_or_equal
+  order: [max_recall, min_fpr, max_threshold]
 resource_benchmark:
   device: cpu
   threads: 4
@@ -28,6 +64,13 @@ resource_benchmark:
   measured_runs: 20
 statistical_analysis:
   confidence_level: 0.95
-  bootstrap_unit: session_or_device_if_available_else_row_with_caveat
+  bootstrap_unit: paired_44_feature_vector_groups
+  C_bootstrap_unit: paired_42_feature_vector_groups
+  single_class_resample: reject_and_redraw_for_all
+  max_draws: 10000
+  seed_summary: [individual, mean, sample_sd]
+  pr_auc: presorted_weighted_score_ties
   bootstrap_resamples: 1000
-study_status: draft_not_frozen
+  bootstrap_seed: 11
+  rank: kendall_tau_b
+  margins: {AS1: 0.01, AS2: 0.02, AS3_f1: 0.01, AS3_cost: 0.20}

@@ -1,4 +1,6 @@
 # 27 Kasım'daki veri denetimi Python 3.11 standart kütüphanesiyle çalışır.
-# Bu dosya yalnız testler ve gelecekteki YAML ayar okuyucusu içindir.
+# Test and protocol audit dependencies (model pins remain compatible).
 pytest==8.3.5
 PyYAML==6.0.2
+numpy>=1.26.4,<2.2
+psutil>=5.9,<8

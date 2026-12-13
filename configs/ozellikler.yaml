@@ -1,0 +1,45 @@
+version: 2
+seed: 11
+validation_fraction: 0.20
+chunk: 150000
+never_input: [Label, Attack Category, filename, family, label, split, path, row_id, class, target]
+ciciomt:
+  targets: [] # Dosya eşlemesi yalnız hedef üretir
+  identity: []
+  proxy: []
+  suspect: [IAT, Duration, Rate, Srate, Drate, Number, Weight]
+  traffic: [Header_Length, Protocol Type, fin_flag_number, syn_flag_number, rst_flag_number, psh_flag_number, ack_flag_number, ece_flag_number, cwr_flag_number, ack_count, syn_count, fin_count, rst_count, HTTP, HTTPS, DNS, Telnet, SMTP, SSH, IRC, TCP, UDP, DHCP, ARP, ICMP, IGMP, IPv, LLC, Tot sum, Min, Max, AVG, Std, Tot size, Magnitue, Radius, Covariance, Variance]
+  sensitivity_drop: [IAT, Number, Weight]
+  main_drop: [IAT]
+  control_drop: []
+wustl:
+  targets: [Label, Attack Category]
+  identity: [DstMac, SrcAddr, DstAddr]
+  proxy: [SrcMac] # 4 Aralık, iki değer, sınıflar arasında ortak değer yok
+  suspect: [Packet_num, Sport, Dport, SrcGap, DstGap, SIntPkt, DIntPkt, SIntPktAct, DIntPktAct, SrcJitter, DstJitter, Dur, Temp, SpO2, Pulse_Rate, SYS, DIA, Heart_rate, Resp_Rate, ST]
+  traffic: [Dir, Flgs, SrcBytes, DstBytes, SrcLoad, DstLoad, sMaxPktSz, dMaxPktSz, sMinPktSz, dMinPktSz, Trans, TotPkts, TotBytes, Load, Loss, pLoss, pSrcLoss, pDstLoss, Rate]
+  main_drop: [SrcMac, DstMac, SrcAddr, DstAddr, Packet_num]
+  control_drop: [Packet_num]
+  future_split: >
+    Ayrı çalışma. Önce güvenilir oturum grupları araştırılır. Yoksa ana özelliklerde
+    eşit kayıtları birlikte tutarak tohum 11 ile sınıf oranlarını gözeten %20 test,
+    kalan içinden %20 doğrulama ayrılır. Gruplar iki sınıfı desteklemiyorsa raporlanır.
+    NMI yalnız iç eğitimde hesaplanır. Cihaz bağımsızlığı varsayılmaz.
+nmi:
+  source: inner_train
+  bins: 20
+  rule: >
+    Sonlu benzersiz değer sayısı en fazla 20 ise her değer ayrı kategori.
+    Aksi halde doğrusal kantillerin benzersiz iç sınırları, minimum hariç,
+    eşit değer sağdaki aralığa. Boş aralıklar sayılmaz. Eksik ayrı kategori.
+    NMI = 2 I(X,Y)/(H(X)+H(Y)), doğal log, sabit X için 0.
+    En sık değer oranı >=0.99 ise düşük değişkenlik. NMI otomatik eleme yapmaz.
+overlap:
+  baseline_20261204: {text_vectors: 195, train_rows: 361, test_rows: 357}
+  primary: Sağlayıcı testi değişmeden korunur. Tam bağımsızlık iddiası yoktur.
+  sensitivity: >
+    Gelecekte yalnız kilitli değerlendirmede, iki koşul için aynı maske ile
+    sağlayıcı eğitimindeki herhangi bir 44 alanlı vektöre (IAT hariç)
+    sayısal olarak eşit test kayıtları dışarıda değerlendirilir. Silme yapılmaz.
+    Sonlu float64, işaretli sıfırlar eşit, tolerans yok. Hash eşleşmesi tam
+    vektörle doğrulanır. Metinsel 195 sayısından farklı olabilir. Test seçimde kullanılmaz.

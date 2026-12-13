@@ -1,0 +1,29 @@
+{
+  "train45_unique": 7155712,
+  "train45_excess": 5119,
+  "train44_unique": 4502507,
+  "train44_excess": 2658324,
+  "test44_unique": 890156,
+  "shared44": 1801,
+  "train_overlap": [
+    0,
+    658515
+  ],
+  "test_overlap": [
+    0,
+    217876
+  ],
+  "test_retained": [
+    37607,
+    1358699
+  ],
+  "classes": [
+    "normal",
+    "attack"
+  ],
+  "keep_sha256": "9cab6e443c4c368d4f03f2b57486cce70fb996256594b40a167d6eb0c073a90b",
+  "order": "kaynak_manifesti.json test files then original rows, True=keep for both A/B",
+  "seconds": 160.514,
+  "peak_bytes": 3848663040,
+  "numpy": "2.1.3"
+}

@@ -58,3 +58,7 @@ __pycache__/
 backups/
 *.bak
 *.csv.part
+
+*.npy
+*.npz
+*.tmp

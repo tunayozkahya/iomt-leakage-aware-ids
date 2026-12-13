@@ -2,7 +2,7 @@
 
 BİL718 Tıp Bilişimi araştırma projesi. Bu depo, sağlık ağlarında (IoMT) saldırı tespitinde **veri sızıntısı**, **düşük yanlış pozitif oranı (FPR)** ve **kaynak maliyeti** arasındaki ilişkileri karşılaştırmak için geliştirilen araştırma protokolünü, veri denetim kodlarını ve yeniden üretilebilirlik kayıtlarını içerir.
 
-**Çalışmanın durumu:** Resmî kaynaklardan edinilen verilerin dosya bütünlüğü ve ön denetim bulguları belgelenmiştir. Henüz model eğitimi, kilitli test değerlendirmesi veya nihai deneysel performans sonucu yayımlanmamıştır.
+**Protokol v1**, 14 Aralık 2026 tarihinde model eğitiminden ve ilk model performansı ölçümünden önce donduruldu. Veri denetimleri tamamlandı. Model eğitimi ve kilitli test değerlendirmesi yapılmadı.
 
 ## Araştırma kapsamı
 
@@ -130,6 +130,26 @@ iomt-leakage-aware-ids/
 
 - Her deneyde kullanılan `configs/deney.yaml` ve ilgili Git commit kaydedilir.
 - Ön işleme yalnız eğitim verisi üzerinden öğrenilir; test verisiyle eşik, özellik veya model seçilmez.
-- Model eğitimi ve kilitli testten önce protokol ve ayarlar gözden geçirilerek sürüm etiketiyle dondurulur.
+- Bilimsel değişiklikler tarih ve gerekçeleriyle yeni bir sürümde kaydedilir. `protokol-v1` etiketi ve önceki Git geçmişi korunur.
 - Etiket vekili kimlik alanları ana deneyde kontrol edilir; sızıntıya elverişli özellikleri içeren koşul ayrı raporlanır.
 - Eksik veya henüz bağımsız doğrulanmamış bulgular kesin sonuç olarak sunulmaz.
+
+## 14 Aralık 2026 — Protokol v1
+
+[Nihai protokol](docs/protokol.md) ile [deney ayarları](configs/deney.yaml) birlikte uygulanır. [Bölme](docs/bolme_20261214.json) yalnız sağlayıcı eğitiminden oluşturuldu. Doğrulamada 38.546 normal ve 1.393.627 saldırı kaydı var. [İlk NMI](docs/nmi_20261214.json) ve [ek NMI](docs/duyarlilik_nmi.json) yalnız iç eğitime dayanır. [44 alanlı denetimde](docs/duyarlilik_overlap.json) 1.801 ortak vektör, 658.515 eğitim ve 217.876 test eşleşmesi bulundu. İki koşulun ortak duyarlılık alt kümesi 1.396.306 satırdır. Bu sayılar test performansı ölçmez. [Model arama planı](configs/model_arama.yaml) çalıştırılmadı.
+
+Python 3.11 ve requirements.txt ile testler ham veri gerektirmez. Aşağıdaki PowerShell komutlarında CICIOMT_ROOT, train ve test alt klasörlerini içeren yerel dizindir. Büyük veride adımları sıralı çalıştırın. Mevcut sonuçları korumak için yeniden üretim komutlarını ayrı bir çalışma kopyasında çalıştırın. 04 betiği mevcut bilimsel özetleri korur ve yeniden üretim özetlerini results/dec14 altında tutar. Yerel önbelleği yeniden oluşturur. İlk 04 çalışması Python 3.11.5, NumPy 1.26.4, PyYAML 6.0 ve psutil 5.9.0 kullandı. 05 denetiminde NumPy 2.1.3 kullanıldı. Süre ve bellek makineye göre değişir.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/04_protokol_denetimi.py split "$env:CICIOMT_ROOT\train"
+.\.venv\Scripts\python.exe scripts/04_protokol_denetimi.py audit
+.\.venv\Scripts\python.exe scripts/05_duyarlilik.py nmi
+.\.venv\Scripts\python.exe scripts/05_duyarlilik.py overlap "$env:CICIOMT_ROOT"
+.\.venv\Scripts\python.exe scripts/06_kosul_c.py "$env:CICIOMT_ROOT"
+```
+
+[Protokol v1](docs/protokol.md) A kontrol (45), B IAT denetimli (44) ve C ikincil duyarlılık (42, IAT/Number/Weight hariç) içerir. C, B parametrelerini devralır. A/B araması 200, nihai A/B 50, C 25 olmak üzere plan 275 eğitimdir. Gerçek eğitim yapılmadı. Politika v2 yalnız C ekini getirir. V1 manifesti korunur. [42 alanlı denetimde](docs/kosul_c_42.json) iç eğitim ve doğrulama arasında ortak vektör yoktur. C içeren çiftler için test_keep42.npy bağımsız hesaplanmış ve test_keep44.npy ile aynı üyeliği vermiştir.
+
+05 nmi doğrulanmış iç eğitim önbelleğini gerektirir. 05 overlap orijinal CSV dosyalarını salt okunur kullanır. results/dec14/test_keep44.npy içinde True satırları iki koşulda da korunur. Ham veriyi, yerel yolları ve önbelleği paylaşmayın.

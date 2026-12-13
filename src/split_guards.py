@@ -74,6 +74,11 @@ def safe_model_feature_columns(
     if unknown:
         raise ValueError(f'Çıkarılacak ancak veride bulunmayan sütun: {sorted(unknown)}')
     selected = [c for c in all_columns if c != label_column and c not in excluded_columns]
+    forbidden = {"label", "attack category", "filename", "family", "class", "target", "split", "path", "row id"}
+    if any(c.strip().casefold().replace("_", " ") in forbidden for c in selected):
+        raise ValueError("Target or provenance in features")
+    if not allow_suspected and any(c.casefold() in {"srcaddr", "dstaddr", "packet_num"} for c in selected):
+        raise ValueError("Unreviewed identifier")
     flagged = suspect_columns(selected)
     if flagged and not allow_suspected:
         raise ValueError('Ana koşulda araştırılmadan kalmış şüpheli sütunlar: ' + ', '.join(flagged))

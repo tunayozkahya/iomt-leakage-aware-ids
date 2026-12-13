@@ -1,0 +1,2315 @@
+{
+  "source": "inner_train",
+  "n": 5728658,
+  "features": {
+    "Header_Length": {
+      "dtype": "float64",
+      "distinct": 697531,
+      "distinct_ratio": 0.12176167612030601,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.24911733254105936,
+      "low_variation": false,
+      "nmi": 0.052874320385960794,
+      "bins": 14,
+      "method": "quantile",
+      "lower_bounds": [
+        2.33,
+        54.0,
+        79.84,
+        108.0,
+        116.32,
+        463.47,
+        5542.0,
+        14188.0,
+        19671.9825,
+        24203.0,
+        28670.0,
+        33883.0,
+        42175.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          123,
+          1432031
+        ],
+        [
+          17,
+          23145
+        ],
+        [
+          10,
+          1122507
+        ],
+        [
+          12,
+          226729
+        ],
+        [
+          1,
+          345394
+        ],
+        [
+          311,
+          286911
+        ],
+        [
+          4574,
+          281857
+        ],
+        [
+          5858,
+          280579
+        ],
+        [
+          3241,
+          283193
+        ],
+        [
+          2557,
+          283839
+        ],
+        [
+          2382,
+          284086
+        ],
+        [
+          2759,
+          283675
+        ],
+        [
+          4338,
+          282051
+        ],
+        [
+          128003,
+          158475
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Başlık uzunluğu",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Protocol Type": {
+      "dtype": "float64",
+      "distinct": 1485,
+      "distinct_ratio": 0.0002592230152332361,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.3746833900714618,
+      "low_variation": false,
+      "nmi": 0.027665318659290207,
+      "bins": 6,
+      "method": "quantile",
+      "lower_bounds": [
+        1.0,
+        1.05,
+        6.0,
+        16.12,
+        17.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          186,
+          6439
+        ],
+        [
+          0,
+          1420719
+        ],
+        [
+          7842,
+          170027
+        ],
+        [
+          142305,
+          2262243
+        ],
+        [
+          0,
+          97032
+        ],
+        [
+          3853,
+          1618012
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Protokol türü göstergesi",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Duration": {
+      "dtype": "float64",
+      "distinct": 6358,
+      "distinct_ratio": 0.0011098585392948924,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9334198341042527,
+      "low_variation": false,
+      "nmi": 0.0712128940116903,
+      "bins": 2,
+      "method": "quantile",
+      "lower_bounds": [
+        64.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          27329,
+          75202
+        ],
+        [
+          126857,
+          5499270
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Süre alanı",
+      "review": "Senaryo uzunluğu ve üretim tanımı doğrulanmalı",
+      "main": true,
+      "control": true
+    },
+    "Rate": {
+      "dtype": "float64",
+      "distinct": 3563679,
+      "distinct_ratio": 0.6220792024938476,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.034784761108098965,
+      "low_variation": false,
+      "nmi": 0.03218113397865537,
+      "bins": 20,
+      "method": "quantile",
+      "lower_bounds": [
+        0.4866008969024298,
+        0.79920909606657,
+        2.484357795040529,
+        4.000904287639783,
+        6.646685710867491,
+        10.405315999818324,
+        27.221896325500317,
+        49.404721890582735,
+        83.73552786648196,
+        145.63535414832546,
+        173.5610706744753,
+        766.4522435195524,
+        13650.76289186235,
+        17135.852459418238,
+        19149.94213770627,
+        21240.21959960349,
+        24525.426973882295,
+        28996.017739918414,
+        74103.6503623542
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          6817,
+          279616
+        ],
+        [
+          10753,
+          275680
+        ],
+        [
+          108323,
+          177718
+        ],
+        [
+          2791,
+          283602
+        ],
+        [
+          1128,
+          285737
+        ],
+        [
+          951,
+          285482
+        ],
+        [
+          3625,
+          282807
+        ],
+        [
+          5081,
+          281352
+        ],
+        [
+          2619,
+          283814
+        ],
+        [
+          3300,
+          283133
+        ],
+        [
+          258,
+          286113
+        ],
+        [
+          2014,
+          284481
+        ],
+        [
+          6255,
+          280178
+        ],
+        [
+          34,
+          286398
+        ],
+        [
+          23,
+          286410
+        ],
+        [
+          10,
+          286423
+        ],
+        [
+          18,
+          286415
+        ],
+        [
+          28,
+          286405
+        ],
+        [
+          114,
+          286319
+        ],
+        [
+          44,
+          286389
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Trafik hızı",
+      "review": "Senaryo yükü veya gerçek saldırı yoğunluğu",
+      "main": true,
+      "control": true
+    },
+    "Srate": {
+      "dtype": "float64",
+      "distinct": 3563679,
+      "distinct_ratio": 0.6220792024938476,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.034784761108098965,
+      "low_variation": false,
+      "nmi": 0.03218113397865537,
+      "bins": 20,
+      "method": "quantile",
+      "lower_bounds": [
+        0.4866008969024298,
+        0.79920909606657,
+        2.484357795040529,
+        4.000904287639783,
+        6.646685710867491,
+        10.405315999818324,
+        27.221896325500317,
+        49.404721890582735,
+        83.73552786648196,
+        145.63535414832546,
+        173.5610706744753,
+        766.4522435195524,
+        13650.76289186235,
+        17135.852459418238,
+        19149.94213770627,
+        21240.21959960349,
+        24525.426973882295,
+        28996.017739918414,
+        74103.6503623542
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          6817,
+          279616
+        ],
+        [
+          10753,
+          275680
+        ],
+        [
+          108323,
+          177718
+        ],
+        [
+          2791,
+          283602
+        ],
+        [
+          1128,
+          285737
+        ],
+        [
+          951,
+          285482
+        ],
+        [
+          3625,
+          282807
+        ],
+        [
+          5081,
+          281352
+        ],
+        [
+          2619,
+          283814
+        ],
+        [
+          3300,
+          283133
+        ],
+        [
+          258,
+          286113
+        ],
+        [
+          2014,
+          284481
+        ],
+        [
+          6255,
+          280178
+        ],
+        [
+          34,
+          286398
+        ],
+        [
+          23,
+          286410
+        ],
+        [
+          10,
+          286423
+        ],
+        [
+          18,
+          286415
+        ],
+        [
+          28,
+          286405
+        ],
+        [
+          114,
+          286319
+        ],
+        [
+          44,
+          286389
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Kaynak yönü hız göstergesi",
+      "review": "Yön ve trafik üreticisi etkisi",
+      "main": true,
+      "control": true
+    },
+    "Drate": {
+      "dtype": "float64",
+      "distinct": 1,
+      "distinct_ratio": 1.7456095301901423e-07,
+      "nonfinite": 0,
+      "constant": true,
+      "mode_fraction": 1.0,
+      "low_variation": true,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "exact",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Hedef yönü hız göstergesi",
+      "review": "Yön ve trafik üreticisi etkisi",
+      "main": true,
+      "control": true
+    },
+    "fin_flag_number": {
+      "dtype": "float64",
+      "distinct": 208,
+      "distinct_ratio": 3.630867822795496e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9709544539052601,
+      "low_variation": false,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "FIN bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "syn_flag_number": {
+      "dtype": "float64",
+      "distinct": 461,
+      "distinct_ratio": 8.047259934176556e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7873641610303844,
+      "low_variation": false,
+      "nmi": 0.01362412200180153,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.13,
+        0.64,
+        0.97,
+        1.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          153905,
+          4425997
+        ],
+        [
+          272,
+          286887
+        ],
+        [
+          8,
+          285642
+        ],
+        [
+          0,
+          52191
+        ],
+        [
+          1,
+          523755
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "SYN bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "rst_flag_number": {
+      "dtype": "float64",
+      "distinct": 431,
+      "distinct_ratio": 7.523577075119513e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.8818314865366373,
+      "low_variation": false,
+      "nmi": 0.008956953547785475,
+      "bins": 3,
+      "method": "quantile",
+      "lower_bounds": [
+        0.09,
+        0.31
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          153199,
+          4997489
+        ],
+        [
+          956,
+          282268
+        ],
+        [
+          31,
+          294715
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "RST bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "psh_flag_number": {
+      "dtype": "float64",
+      "distinct": 372,
+      "distinct_ratio": 6.493667452307329e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9245690701033296,
+      "low_variation": false,
+      "nmi": 0.4024573274355897,
+      "bins": 2,
+      "method": "quantile",
+      "lower_bounds": [
+        0.18
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          20314,
+          5416866
+        ],
+        [
+          133872,
+          157606
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "PSH bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "ack_flag_number": {
+      "dtype": "float64",
+      "distinct": 544,
+      "distinct_ratio": 9.496115844234375e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.8209533541712561,
+      "low_variation": false,
+      "nmi": 0.18867139505785513,
+      "bins": 4,
+      "method": "quantile",
+      "lower_bounds": [
+        0.09,
+        0.46,
+        0.83
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          4163,
+          4857138
+        ],
+        [
+          3566,
+          286295
+        ],
+        [
+          19521,
+          267943
+        ],
+        [
+          126936,
+          163096
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "ACK bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "ece_flag_number": {
+      "dtype": "float64",
+      "distinct": 6,
+      "distinct_ratio": 1.0473657181140855e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9999378563007252,
+      "low_variation": true,
+      "nmi": 5.6715376502594884e-05,
+      "bins": 6,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.02,
+        0.09,
+        0.1,
+        0.2
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154172,
+          5574130
+        ],
+        [
+          0,
+          240
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          13,
+          95
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "ECE bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "cwr_flag_number": {
+      "dtype": "float64",
+      "distinct": 4,
+      "distinct_ratio": 6.982438120760569e-07,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9999378563007252,
+      "low_variation": true,
+      "nmi": 4.488724128995794e-05,
+      "bins": 4,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.02,
+        0.1
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154177,
+          5574125
+        ],
+        [
+          0,
+          289
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          9,
+          55
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "CWR bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "ack_count": {
+      "dtype": "float64",
+      "distinct": 518,
+      "distinct_ratio": 9.042257366384937e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9682496319382305,
+      "low_variation": false,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "ACK bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "syn_count": {
+      "dtype": "float64",
+      "distinct": 957,
+      "distinct_ratio": 0.0001670548320391966,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7791938356243294,
+      "low_variation": false,
+      "nmi": 0.004608017192017749,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.96,
+        1.0,
+        1.38,
+        1.81
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          143584,
+          4436727
+        ],
+        [
+          0,
+          26193
+        ],
+        [
+          5635,
+          539268
+        ],
+        [
+          1795,
+          283309
+        ],
+        [
+          3172,
+          288975
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "SYN bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "fin_count": {
+      "dtype": "float64",
+      "distinct": 2671,
+      "distinct_ratio": 0.000466252305513787,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.8665710189018091,
+      "low_variation": false,
+      "nmi": 0.008990357812411415,
+      "bins": 3,
+      "method": "quantile",
+      "lower_bounds": [
+        0.22,
+        0.52
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          153361,
+          4997920
+        ],
+        [
+          644,
+          284579
+        ],
+        [
+          181,
+          291973
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "FIN bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "rst_count": {
+      "dtype": "float64",
+      "distinct": 84550,
+      "distinct_ratio": 0.014759128577757652,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7999508785478204,
+      "low_variation": false,
+      "nmi": 0.18122461703389767,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.01,
+        0.55,
+        1.0,
+        6.98
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          4152,
+          4578493
+        ],
+        [
+          127,
+          286206
+        ],
+        [
+          96,
+          207031
+        ],
+        [
+          1524,
+          364514
+        ],
+        [
+          148287,
+          138228
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "RST bayrak göstergesi",
+      "review": "Trafik davranışı, senaryo bileşimi etkileyebilir",
+      "main": true,
+      "control": true
+    },
+    "HTTP": {
+      "dtype": "float64",
+      "distinct": 31,
+      "distinct_ratio": 5.411389543589441e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9983709971864265,
+      "low_variation": true,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "HTTP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "HTTPS": {
+      "dtype": "float64",
+      "distinct": 228,
+      "distinct_ratio": 3.979989728833524e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9686439651311005,
+      "low_variation": false,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "HTTPS protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "DNS": {
+      "dtype": "float64",
+      "distinct": 62,
+      "distinct_ratio": 1.0822779087178882e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9974552504268888,
+      "low_variation": true,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "DNS protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "Telnet": {
+      "dtype": "float64",
+      "distinct": 6,
+      "distinct_ratio": 1.0473657181140855e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9994016050530509,
+      "low_variation": true,
+      "nmi": 0.00025292488911455327,
+      "bins": 6,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.010204081632653,
+        0.0121951219512195,
+        0.02,
+        0.1
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5571044
+        ],
+        [
+          0,
+          2934
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          489
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Telnet protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "SMTP": {
+      "dtype": "float64",
+      "distinct": 7,
+      "distinct_ratio": 1.2219266711330996e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9993986375168495,
+      "low_variation": true,
+      "nmi": 0.00025412077181932973,
+      "bins": 7,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.010204081632653,
+        0.0121951219512195,
+        0.0178571428571428,
+        0.02,
+        0.1
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5571027
+        ],
+        [
+          0,
+          2934
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          504
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "SMTP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "SSH": {
+      "dtype": "float64",
+      "distinct": 11,
+      "distinct_ratio": 1.9201704832091566e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9993967173463663,
+      "low_variation": true,
+      "nmi": 0.00024504348531078566,
+      "bins": 11,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.010204081632653,
+        0.0121951219512195,
+        0.0178571428571428,
+        0.02,
+        0.1,
+        0.1111111111111111,
+        0.2,
+        0.5,
+        0.6
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154185,
+          5571017
+        ],
+        [
+          0,
+          2936
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          507
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "SSH protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "IRC": {
+      "dtype": "float64",
+      "distinct": 7,
+      "distinct_ratio": 1.2219266711330996e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9994078892473595,
+      "low_variation": true,
+      "nmi": 0.0002503663436081704,
+      "bins": 7,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.010204081632653,
+        0.0121951219512195,
+        0.02,
+        0.1,
+        0.1111111111111111
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5571080
+        ],
+        [
+          0,
+          2909
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          478
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "IRC protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "TCP": {
+      "dtype": "float64",
+      "distinct": 243,
+      "distinct_ratio": 4.2418311583620456e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.5705372881397354,
+      "low_variation": false,
+      "nmi": 0.010542092014541942,
+      "bins": 3,
+      "method": "quantile",
+      "lower_bounds": [
+        0.97,
+        1.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          53895,
+          3383070
+        ],
+        [
+          0,
+          145268
+        ],
+        [
+          100291,
+          2046134
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "TCP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "UDP": {
+      "dtype": "float64",
+      "distinct": 267,
+      "distinct_ratio": 4.66077744560768e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.6335052642346602,
+      "low_variation": false,
+      "nmi": 0.023070462042851646,
+      "bins": 4,
+      "method": "quantile",
+      "lower_bounds": [
+        0.01,
+        0.94,
+        1.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          105955,
+          3523180
+        ],
+        [
+          44378,
+          328252
+        ],
+        [
+          0,
+          105028
+        ],
+        [
+          3853,
+          1618012
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "UDP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "DHCP": {
+      "dtype": "float64",
+      "distinct": 33,
+      "distinct_ratio": 5.76051144962747e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9999315721064166,
+      "low_variation": true,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "DHCP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "ARP": {
+      "dtype": "float64",
+      "distinct": 71,
+      "distinct_ratio": 1.239382766435001e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9944735747883711,
+      "low_variation": true,
+      "nmi": 0.0,
+      "bins": 1,
+      "method": "quantile",
+      "lower_bounds": [],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          5574472
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "ARP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "ICMP": {
+      "dtype": "float64",
+      "distinct": 223,
+      "distinct_ratio": 3.892709252324017e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7045449387971843,
+      "low_variation": false,
+      "nmi": 0.0219907367845296,
+      "bins": 3,
+      "method": "quantile",
+      "lower_bounds": [
+        0.99,
+        1.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154186,
+          4046899
+        ],
+        [
+          0,
+          106976
+        ],
+        [
+          0,
+          1420597
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "ICMP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "IGMP": {
+      "dtype": "float64",
+      "distinct": 13,
+      "distinct_ratio": 2.269292389247185e-06,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9999680553455975,
+      "low_variation": true,
+      "nmi": 0.0008081657486503965,
+      "bins": 13,
+      "method": "exact",
+      "lower_bounds": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          154101,
+          5574374
+        ],
+        [
+          0,
+          68
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "IGMP protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "IPv": {
+      "dtype": "float64",
+      "distinct": 71,
+      "distinct_ratio": 1.239382766435001e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9944735747883711,
+      "low_variation": true,
+      "nmi": 0.03827292366089044,
+      "bins": 2,
+      "method": "quantile",
+      "lower_bounds": [
+        1.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          10017,
+          21642
+        ],
+        [
+          144169,
+          5552830
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "IPv protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "LLC": {
+      "dtype": "float64",
+      "distinct": 71,
+      "distinct_ratio": 1.239382766435001e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9944735747883711,
+      "low_variation": true,
+      "nmi": 0.03827292366089044,
+      "bins": 2,
+      "method": "quantile",
+      "lower_bounds": [
+        1.0
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          10017,
+          21642
+        ],
+        [
+          144169,
+          5552830
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "LLC protokol göstergesi",
+      "review": "Protokol dağılımı senaryoya özgü olabilir",
+      "main": true,
+      "control": true
+    },
+    "Tot sum": {
+      "dtype": "float64",
+      "distinct": 129883,
+      "distinct_ratio": 0.022672500260968623,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.26340287725327644,
+      "low_variation": false,
+      "nmi": 0.0636420665080379,
+      "bins": 7,
+      "method": "quantile",
+      "lower_bounds": [
+        441.0,
+        525.0,
+        567.0,
+        574.84,
+        592.4,
+        737.23
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          32896,
+          40721
+        ],
+        [
+          21772,
+          1566754
+        ],
+        [
+          3314,
+          1737052
+        ],
+        [
+          361,
+          1466370
+        ],
+        [
+          1196,
+          285300
+        ],
+        [
+          3921,
+          282552
+        ],
+        [
+          90726,
+          195723
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Toplam göstergesi",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Min": {
+      "dtype": "float64",
+      "distinct": 26382,
+      "distinct_ratio": 0.004605267062547633,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.29956178218354107,
+      "low_variation": false,
+      "nmi": 0.08610698195011027,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        50.0,
+        54.0,
+        55.6,
+        63.09
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          6908,
+          1580858
+        ],
+        [
+          1191,
+          1759283
+        ],
+        [
+          7070,
+          1796596
+        ],
+        [
+          8934,
+          281330
+        ],
+        [
+          130083,
+          156405
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Minimum",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Max": {
+      "dtype": "float64",
+      "distinct": 58846,
+      "distinct_ratio": 0.010272213841356912,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.263637487174134,
+      "low_variation": false,
+      "nmi": 0.07112469307478138,
+      "bins": 8,
+      "method": "quantile",
+      "lower_bounds": [
+        43.68,
+        50.0,
+        54.0,
+        55.0,
+        57.08,
+        69.84,
+        103.52
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          0,
+          1431560
+        ],
+        [
+          20,
+          51003
+        ],
+        [
+          26,
+          1634573
+        ],
+        [
+          32,
+          1460185
+        ],
+        [
+          15,
+          291202
+        ],
+        [
+          11315,
+          275789
+        ],
+        [
+          31163,
+          255333
+        ],
+        [
+          111615,
+          174827
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Maksimum",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "AVG": {
+      "dtype": "float64",
+      "distinct": 649740,
+      "distinct_ratio": 0.1134192336145743,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.26360135305685906,
+      "low_variation": false,
+      "nmi": 0.0848315247515047,
+      "bins": 8,
+      "method": "quantile",
+      "lower_bounds": [
+        42.091,
+        50.0,
+        50.37695300571461,
+        54.0,
+        55.05392443572939,
+        57.088621736364765,
+        71.12315696390375
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          0,
+          1431058
+        ],
+        [
+          127,
+          134726
+        ],
+        [
+          17,
+          1584705
+        ],
+        [
+          139,
+          149164
+        ],
+        [
+          83,
+          1569332
+        ],
+        [
+          86,
+          286346
+        ],
+        [
+          17809,
+          268633
+        ],
+        [
+          135925,
+          150508
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Ortalama",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Std": {
+      "dtype": "float64",
+      "distinct": 620625,
+      "distinct_ratio": 0.1083368914674257,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7552297588719732,
+      "low_variation": false,
+      "nmi": 0.121457334795957,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.3137194259070174,
+        1.0987483913437917,
+        4.030642912115809,
+        12.357930217732678
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          12123,
+          4570476
+        ],
+        [
+          5752,
+          280986
+        ],
+        [
+          1262,
+          285193
+        ],
+        [
+          24910,
+          261522
+        ],
+        [
+          110139,
+          176295
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Standart sapma",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Tot size": {
+      "dtype": "float64",
+      "distinct": 46613,
+      "distinct_ratio": 0.00813680970307531,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.26360414603210736,
+      "low_variation": false,
+      "nmi": 0.08415024943271587,
+      "bins": 8,
+      "method": "quantile",
+      "lower_bounds": [
+        42.24,
+        50.0,
+        50.56,
+        54.0,
+        55.18,
+        57.08,
+        71.11
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          0,
+          1428387
+        ],
+        [
+          56,
+          136975
+        ],
+        [
+          7,
+          1583481
+        ],
+        [
+          117,
+          152067
+        ],
+        [
+          120,
+          1567918
+        ],
+        [
+          289,
+          284977
+        ],
+        [
+          18531,
+          269272
+        ],
+        [
+          135066,
+          151395
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Toplam boyut",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "IAT": {
+      "dtype": "float64",
+      "distinct": 5653411,
+      "distinct_ratio": 0.9868648119681782,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.0011185865869458432,
+      "low_variation": false,
+      "nmi": 0.04206180791557028,
+      "bins": 20,
+      "method": "quantile",
+      "lower_bounds": [
+        84667033.9329668,
+        84670919.02441542,
+        84674650.61932069,
+        84675268.6780066,
+        84678884.08563948,
+        84679534.13499193,
+        84696006.23629642,
+        84696115.35770713,
+        84696314.51629815,
+        84696410.41862254,
+        84696597.79091293,
+        84696633.19507015,
+        84696672.82318325,
+        84696756.92882395,
+        84696862.64364812,
+        84696966.4544648,
+        84697006.89055352,
+        84697052.63459751,
+        84697100.96411866
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          77122,
+          209311
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286432
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286432
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          0,
+          286433
+        ],
+        [
+          77064,
+          209369
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Paketler arası zaman",
+      "review": "Yakalama düzeni veya trafik ritmi",
+      "main": false,
+      "control": true
+    },
+    "Number": {
+      "dtype": "float64",
+      "distinct": 97,
+      "distinct_ratio": 1.693241244284438e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9548306077967998,
+      "low_variation": false,
+      "nmi": 0.32053210547834654,
+      "bins": 2,
+      "method": "quantile",
+      "lower_bounds": [
+        9.5
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          77150,
+          54068
+        ],
+        [
+          77036,
+          5520404
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Sayı göstergesi",
+      "review": "Pencere oluşum düzeni araştırılmalı",
+      "main": true,
+      "control": true
+    },
+    "Magnitue": {
+      "dtype": "float64",
+      "distinct": 653298,
+      "distinct_ratio": 0.11404032148541596,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.2647737044173347,
+      "low_variation": false,
+      "nmi": 0.08492618548332062,
+      "bins": 9,
+      "method": "quantile",
+      "lower_bounds": [
+        9.16515138991168,
+        9.173351645782006,
+        10.0,
+        10.03488495122985,
+        10.392304845413264,
+        10.48943664155108,
+        10.67327259071658,
+        11.880600686482746
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          0,
+          431
+        ],
+        [
+          0,
+          1431577
+        ],
+        [
+          139,
+          136164
+        ],
+        [
+          11,
+          1581976
+        ],
+        [
+          153,
+          155887
+        ],
+        [
+          75,
+          1562946
+        ],
+        [
+          91,
+          286342
+        ],
+        [
+          17218,
+          269215
+        ],
+        [
+          136499,
+          149934
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Büyüklük göstergesi",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Radius": {
+      "dtype": "float64",
+      "distinct": 601154,
+      "distinct_ratio": 0.10493801515119248,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7597439051170448,
+      "low_variation": false,
+      "nmi": 0.12149944867974533,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.4220876758822251,
+        1.5449828981579186,
+        5.6835501644881985,
+        17.387423324770147
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          12230,
+          4570670
+        ],
+        [
+          5799,
+          280062
+        ],
+        [
+          1211,
+          285820
+        ],
+        [
+          24617,
+          261767
+        ],
+        [
+          110329,
+          176153
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Yarıçap istatistiği",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Covariance": {
+      "dtype": "float64",
+      "distinct": 601875,
+      "distinct_ratio": 0.10506387359831919,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7597439051170448,
+      "low_variation": false,
+      "nmi": 0.10425836914144222,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.5765232794993459,
+        8.647187484981737,
+        50.09844772688835,
+        463.7422413517086
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          12863,
+          4570059
+        ],
+        [
+          5506,
+          280622
+        ],
+        [
+          2357,
+          283879
+        ],
+        [
+          63963,
+          221878
+        ],
+        [
+          69497,
+          218034
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Kovaryans",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Variance": {
+      "dtype": "float64",
+      "distinct": 678,
+      "distinct_ratio": 0.00011835232614689165,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.7597439051170448,
+      "low_variation": false,
+      "nmi": 0.1484061375849116,
+      "bins": 5,
+      "method": "quantile",
+      "lower_bounds": [
+        0.09,
+        0.16,
+        0.28,
+        0.88
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          12164,
+          4552737
+        ],
+        [
+          251,
+          262841
+        ],
+        [
+          455,
+          317285
+        ],
+        [
+          7521,
+          288791
+        ],
+        [
+          133795,
+          152818
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Varyans",
+      "review": "Trafik özeti, doğrudan hedef türetimi saptanmadı",
+      "main": true,
+      "control": true
+    },
+    "Weight": {
+      "dtype": "float64",
+      "distinct": 103,
+      "distinct_ratio": 1.7979778160958466e-05,
+      "nonfinite": 0,
+      "constant": false,
+      "mode_fraction": 0.9547883640461693,
+      "low_variation": false,
+      "nmi": 0.3194915882774698,
+      "bins": 2,
+      "method": "quantile",
+      "lower_bounds": [
+        141.55
+      ],
+      "normal_attack_by_bin_missing_last": [
+        [
+          77153,
+          54547
+        ],
+        [
+          77033,
+          5519925
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Ağırlık göstergesi",
+      "review": "Pencere büyüklüğü veya toplulaştırma etkisi",
+      "main": true,
+      "control": true
+    }
+  },
+  "mask_sha256": "0311834c7c221f1d32f534a4a74804538fc71d48044fb26486a33312641feef8",
+  "new_exclusions": [],
+  "rule": "configs/ozellikler.yaml v1",
+  "bins": "[-inf,b1), [b1,b2), ..., [bk,inf), nonfinite last",
+  "seconds": 35.659,
+  "peak_working_set_bytes": 2439192576,
+  "versions": [
+    "3.11.5",
+    "1.26.4",
+    "6.0",
+    "5.9.0"
+  ]
+}

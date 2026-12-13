@@ -1,0 +1,233 @@
+{
+  "source": "inner_train",
+  "features": {
+    "Header_Length": {
+      "zero": 0.02242308285543907,
+      "residual": 0.054920328445476764,
+      "dominant": false
+    },
+    "Protocol Type": {
+      "zero": 0.0004671732764643634,
+      "residual": 0.027711616624502368,
+      "dominant": false
+    },
+    "Duration": {
+      "zero": 0.0004671732764643634,
+      "residual": 0.07594578260183138,
+      "dominant": true
+    },
+    "Rate": {
+      "zero": 0.007030741631509191,
+      "residual": 0.02856594542019717,
+      "dominant": false
+    },
+    "Srate": {
+      "zero": 0.007030741631509191,
+      "residual": 0.02856594542019717,
+      "dominant": false
+    },
+    "Drate": {
+      "zero": 0.0,
+      "residual": 0.0,
+      "dominant": true
+    },
+    "fin_flag_number": {
+      "zero": 0.0005234056926937936,
+      "residual": 0.008443774323552252,
+      "dominant": true
+    },
+    "syn_flag_number": {
+      "zero": 0.01468942160838066,
+      "residual": 0.011073053475895015,
+      "dominant": false
+    },
+    "rst_flag_number": {
+      "zero": 0.011222173954403284,
+      "residual": 0.007426007426022785,
+      "dominant": false
+    },
+    "psh_flag_number": {
+      "zero": 0.29475551924073756,
+      "residual": 0.2911307602991629,
+      "dominant": true
+    },
+    "ack_flag_number": {
+      "zero": 0.14651280825752408,
+      "residual": 0.13853037032588697,
+      "dominant": false
+    },
+    "ece_flag_number": {
+      "zero": 2.5765073951426963e-06,
+      "residual": 5.087624295375942e-05,
+      "dominant": true
+    },
+    "cwr_flag_number": {
+      "zero": 5.19127926720686e-08,
+      "residual": 4.4888293165306126e-05,
+      "dominant": true
+    },
+    "ack_count": {
+      "zero": 0.0001325774827348862,
+      "residual": 0.005181835384465277,
+      "dominant": true
+    },
+    "syn_count": {
+      "zero": 0.0007881651486074971,
+      "residual": 0.007374833808634696,
+      "dominant": false
+    },
+    "fin_count": {
+      "zero": 0.012059858104095702,
+      "residual": 0.007450159733202792,
+      "dominant": false
+    },
+    "rst_count": {
+      "zero": 0.12942516052561656,
+      "residual": 0.16400736173751038,
+      "dominant": false
+    },
+    "HTTP": {
+      "zero": 0.023189881629147348,
+      "residual": 0.03650815152743072,
+      "dominant": true
+    },
+    "HTTPS": {
+      "zero": 0.05542020020996132,
+      "residual": 0.08201142706042909,
+      "dominant": true
+    },
+    "DNS": {
+      "zero": 0.012417535726960902,
+      "residual": 0.02591945912801718,
+      "dominant": true
+    },
+    "Telnet": {
+      "zero": 0.00025342029801767496,
+      "residual": 0.0002529391221703165,
+      "dominant": true
+    },
+    "SMTP": {
+      "zero": 0.00025463394215643364,
+      "residual": 0.00025414046917468687,
+      "dominant": true
+    },
+    "SSH": {
+      "zero": 0.0002403612568295608,
+      "residual": 0.0002450222736702711,
+      "dominant": true
+    },
+    "IRC": {
+      "zero": 0.0002508489663633282,
+      "residual": 0.0002503804586568592,
+      "dominant": true
+    },
+    "TCP": {
+      "zero": 0.0487470294254516,
+      "residual": 0.06070678279172281,
+      "dominant": false
+    },
+    "UDP": {
+      "zero": 0.0004496975227314287,
+      "residual": 0.037555654534885276,
+      "dominant": false
+    },
+    "DHCP": {
+      "zero": 7.635855080148734e-07,
+      "residual": 0.00010114957551070019,
+      "dominant": true
+    },
+    "ARP": {
+      "zero": 0.03827292366089045,
+      "residual": 0.06421825572346111,
+      "dominant": true
+    },
+    "ICMP": {
+      "zero": 0.02585497201193582,
+      "residual": 0.0208170100094651,
+      "dominant": false
+    },
+    "IGMP": {
+      "zero": 0.0005160266084314645,
+      "residual": 0.0008081897408968758,
+      "dominant": true
+    },
+    "IPv": {
+      "zero": 0.0004671732764643634,
+      "residual": 0.06401691208590587,
+      "dominant": true
+    },
+    "LLC": {
+      "zero": 0.0004671732764643634,
+      "residual": 0.06401691208590587,
+      "dominant": true
+    },
+    "Tot sum": {
+      "zero": 0.0,
+      "residual": 0.0636420665080379,
+      "dominant": false
+    },
+    "Min": {
+      "zero": 0.0,
+      "residual": 0.0861069819501103,
+      "dominant": false
+    },
+    "Max": {
+      "zero": 0.0,
+      "residual": 0.07112469307478136,
+      "dominant": false
+    },
+    "AVG": {
+      "zero": 0.0,
+      "residual": 0.0848315247515047,
+      "dominant": false
+    },
+    "Std": {
+      "zero": 0.0854723033654522,
+      "residual": 0.08591918088479533,
+      "dominant": false
+    },
+    "Tot size": {
+      "zero": 0.0,
+      "residual": 0.08415024943271587,
+      "dominant": false
+    },
+    "IAT": {
+      "zero": 6.152034526597043e-05,
+      "residual": 0.04191755177342939,
+      "dominant": false
+    },
+    "Number": {
+      "zero": 0.0,
+      "residual": 0.5489858605417332,
+      "dominant": true
+    },
+    "Magnitue": {
+      "zero": 0.0,
+      "residual": 0.08492618548332062,
+      "dominant": false
+    },
+    "Radius": {
+      "zero": 0.08729070603903052,
+      "residual": 0.08658749060037915,
+      "dominant": false
+    },
+    "Covariance": {
+      "zero": 0.08729070603903052,
+      "residual": 0.07352116528802463,
+      "dominant": false
+    },
+    "Variance": {
+      "zero": 0.08729070603903052,
+      "residual": 0.1183938880299156,
+      "dominant": false
+    },
+    "Weight": {
+      "zero": 0.0,
+      "residual": 0.5484661892210949,
+      "dominant": true
+    }
+  },
+  "seconds": 13.534,
+  "peak_bytes": 2317393920,
+  "numpy": "2.1.3"
+}
